@@ -1,0 +1,13 @@
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rule-core-open"
+version = "0.1.0"
+description = "Deterministic conversational quantity-memory and semantic-boundary engine"
+requires-python = ">=3.10"
+
+[tool.setuptools]
+py-modules = ["rule_core", "evidence_stream", "r31_observability", "r34_continuous_replay"]

@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 640" font-family="Microsoft YaHei, PingFang SC, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#333"/>
+    </marker>
+    <marker id="arrowR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#c0392b"/>
+    </marker>
+    <marker id="arrowG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#27ae60"/>
+    </marker>
+    <marker id="arrowP" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#8e44ad"/>
+    </marker>
+  </defs>
+  <rect width="920" height="640" fill="#fafaf8"/>
+  <text x="460" y="32" text-anchor="middle" font-size="20" font-weight="bold" fill="#222">执行也是一棵树：分解、前提守卫与失败递归</text>
+  <text x="460" y="52" text-anchor="middle" font-size="13" fill="#777">Execution Is a Tree Too: Decomposition, Precondition Guards, Failure Recursion</text>
+
+  <!-- 父任务 -->
+  <rect x="330" y="80" width="260" height="56" rx="8" fill="#2c3e50"/>
+  <text x="460" y="103" text-anchor="middle" font-size="15" fill="#fff" font-weight="bold">父任务：安装软件（父规则）</text>
+  <text x="460" y="122" text-anchor="middle" font-size="10" fill="#bdc3c7">composite task — the parent rule</text>
+
+  <!-- 子命令 -->
+  <rect x="90" y="215" width="200" height="64" rx="8" fill="#2980b9"/>
+  <text x="190" y="238" text-anchor="middle" font-size="14" fill="#fff" font-weight="bold">子规则① 检查依赖</text>
+  <text x="190" y="256" text-anchor="middle" font-size="10" fill="#d6eaf8">前提：网络可达</text>
+  <text x="190" y="270" text-anchor="middle" font-size="9" fill="#aed6f1">precondition: network reachable</text>
+
+  <rect x="360" y="215" width="200" height="64" rx="8" fill="#2980b9"/>
+  <text x="460" y="238" text-anchor="middle" font-size="14" fill="#fff" font-weight="bold">子规则② 下载安装包</text>
+  <text x="460" y="256" text-anchor="middle" font-size="10" fill="#d6eaf8">前提：依赖已就绪</text>
+  <text x="460" y="270" text-anchor="middle" font-size="9" fill="#aed6f1">precondition: deps ready</text>
+
+  <rect x="630" y="215" width="200" height="64" rx="8" fill="#2980b9"/>
+  <text x="730" y="238" text-anchor="middle" font-size="14" fill="#fff" font-weight="bold">子规则③ 配置启动</text>
+  <text x="730" y="256" text-anchor="middle" font-size="10" fill="#d6eaf8">前提：安装包完整</text>
+  <text x="730" y="270" text-anchor="middle" font-size="9" fill="#aed6f1">precondition: package intact</text>
+
+  <!-- 分解边 -->
+  <line x1="400" y1="136" x2="220" y2="215" stroke="#333" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="460" y1="136" x2="460" y2="215" stroke="#333" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="520" y1="136" x2="700" y2="215" stroke="#333" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="600" y="170" font-size="12" fill="#555">下行分解（运行时现匹配，晚绑定）</text>
+  <text x="600" y="186" font-size="9" fill="#999">downward decomposition — runtime-matched, late binding</text>
+
+  <!-- 前提失败递归 -->
+  <rect x="90" y="360" width="200" height="60" rx="8" fill="#e67e22"/>
+  <text x="190" y="383" text-anchor="middle" font-size="13" fill="#fff" font-weight="bold">前提不满足 → 子问题</text>
+  <text x="190" y="401" text-anchor="middle" font-size="10" fill="#fdebd0">先装依赖：递归下去，无需规划器</text>
+  <path d="M 140 279 C 100 310, 120 340, 150 358" fill="none" stroke="#e67e22" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#arrowR)"/>
+  <text x="60" y="330" font-size="11" fill="#c0392b">前提守卫拦截</text>
+  <text x="60" y="345" font-size="9" fill="#e0a0a0">guard intercepts</text>
+
+  <!-- 无规则就地办 -->
+  <rect x="360" y="360" width="200" height="60" rx="8" fill="#27ae60"/>
+  <text x="460" y="383" text-anchor="middle" font-size="13" fill="#fff" font-weight="bold">无对应规则 → 本节点执行</text>
+  <text x="460" y="401" text-anchor="middle" font-size="10" fill="#d5f5e3">委派是机会主义，本地是地板</text>
+  <line x1="460" y1="279" x2="460" y2="358" stroke="#27ae60" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#arrowG)"/>
+
+  <!-- 缺失进shadow -->
+  <rect x="630" y="360" width="200" height="60" rx="8" fill="#8e44ad"/>
+  <text x="730" y="383" text-anchor="middle" font-size="13" fill="#fff" font-weight="bold">撞见缺失 → 进 shadow</text>
+  <text x="730" y="401" text-anchor="middle" font-size="10" fill="#e8daef">失败点即插入点，学习原料</text>
+  <line x1="730" y1="279" x2="730" y2="358" stroke="#8e44ad" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#arrowP)"/>
+
+  <!-- 工匠层 -->
+  <rect x="150" y="490" width="150" height="52" rx="8" fill="#16a085"/>
+  <text x="225" y="512" text-anchor="middle" font-size="13" fill="#fff" font-weight="bold">工匠甲：砌砖</text>
+  <text x="225" y="529" text-anchor="middle" font-size="9" fill="#d1f2eb">原语技能 primitive skill</text>
+  <rect x="385" y="490" width="150" height="52" rx="8" fill="#16a085"/>
+  <text x="460" y="512" text-anchor="middle" font-size="13" fill="#fff" font-weight="bold">工匠乙：搅拌水泥</text>
+  <text x="460" y="529" text-anchor="middle" font-size="9" fill="#d1f2eb">互不认识，只管自己槽位</text>
+  <rect x="620" y="490" width="150" height="52" rx="8" fill="#16a085"/>
+  <text x="695" y="512" text-anchor="middle" font-size="13" fill="#fff" font-weight="bold">工匠丙：扎钢筋</text>
+  <text x="695" y="529" text-anchor="middle" font-size="9" fill="#d1f2eb">可组合性是乘法因子</text>
+
+  <text x="460" y="468" text-anchor="middle" font-size="12" fill="#555">所有叶子最终落进原语技能（工匠）——复杂性不在任何工匠身上，在编排里</text>
+
+  <!-- 底部判词 -->
+  <text x="460" y="590" text-anchor="middle" font-size="13" fill="#555">理解不了往上交，执行不了就地办 —— 同一棵树的读与写</text>
+  <text x="460" y="608" text-anchor="middle" font-size="10" fill="#999">what you cannot understand, hand upward; what you cannot delegate, do yourself — read and write of the same tree</text>
+  <text x="460" y="626" text-anchor="middle" font-size="10" fill="#bbb">分解创造市场 · 学习边际成本=缺口尺寸 · 晚绑定红利</text>
+</svg>

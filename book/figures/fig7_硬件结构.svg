@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 640" font-family="Microsoft YaHei, PingFang SC, sans-serif">
+  <defs>
+    <marker id="f7a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#8e44ad"/>
+    </marker>
+  </defs>
+  <rect width="920" height="640" fill="#fafaf8"/>
+  <text x="460" y="32" text-anchor="middle" font-size="20" font-weight="bold" fill="#222">硬件两形态：MCU 编队与众核芯片</text>
+  <text x="460" y="52" text-anchor="middle" font-size="13" fill="#777">Two Hardware Forms: MCU Fleet and the Many-Core Chip</text>
+
+  <!-- 左：MCU 编队 -->
+  <text x="225" y="90" text-anchor="middle" font-size="15" font-weight="bold" fill="#2c3e50">形态一：MCU 编队（机器层）</text>
+  <text x="225" y="108" text-anchor="middle" font-size="11" fill="#888">Form 1: MCU fleet — machine scale</text>
+
+  <!-- MCU 节点 x3 -->
+  <g>
+    <rect x="60" y="140" width="150" height="92" rx="8" fill="#2980b9"/>
+    <text x="135" y="163" text-anchor="middle" font-size="13" fill="#fff" font-weight="bold">MCU 1 农业专家</text>
+    <text x="135" y="183" text-anchor="middle" font-size="9" fill="#d6eaf8">独立 ALU · RAM · FLASH</text>
+    <text x="135" y="200" text-anchor="middle" font-size="8" fill="#d6eaf8">own compute/memory/storage</text>
+    <text x="135" y="220" text-anchor="middle" font-size="10" fill="#fff">烧录：农业规则包</text>
+
+    <rect x="240" y="140" width="150" height="92" rx="8" fill="#2980b9"/>
+    <text x="315" y="163" text-anchor="middle" font-size="13" fill="#fff" font-weight="bold">MCU 2 执行采集</text>
+    <text x="315" y="183" text-anchor="middle" font-size="9" fill="#d6eaf8">独立 ALU · RAM · FLASH</text>
+    <text x="315" y="200" text-anchor="middle" font-size="8" fill="#d6eaf8">own compute/memory/storage</text>
+    <text x="315" y="220" text-anchor="middle" font-size="10" fill="#fff">下层设备 · 传感器</text>
+
+    <rect x="150" y="290" width="150" height="92" rx="8" fill="#27ae60"/>
+    <text x="225" y="313" text-anchor="middle" font-size="13" fill="#fff" font-weight="bold">MCU N …</text>
+    <text x="225" y="333" text-anchor="middle" font-size="10" fill="#d5f5e3">性能不够，数量来凑</text>
+    <text x="225" y="350" text-anchor="middle" font-size="9" fill="#d5f5e3">scale by count, not by power</text>
+  </g>
+
+  <!-- modbus 链路 -->
+  <line x1="210" y1="186" x2="240" y2="186" stroke="#e67e22" stroke-width="3"/>
+  <text x="225" y="178" text-anchor="middle" font-size="9" fill="#e67e22">modbus</text>
+  <line x1="285" y1="232" x2="255" y2="290" stroke="#e67e22" stroke-width="3"/>
+  <line x1="165" y1="232" x2="195" y2="290" stroke="#e67e22" stroke-width="3"/>
+  <text x="225" y="265" text-anchor="middle" font-size="10" fill="#e67e22">点间链路 / point-to-point links</text>
+
+  <text x="225" y="420" text-anchor="middle" font-size="11" fill="#555">已在 2026-08 双机链物理验证（最小形态）</text>
+  <text x="225" y="438" text-anchor="middle" font-size="9" fill="#999">physically proven in the two-MCU modbus chain, Aug 2026</text>
+
+  <!-- 分隔线 -->
+  <line x1="460" y1="80" x2="460" y2="470" stroke="#ddd" stroke-width="1.5" stroke-dasharray="4,4"/>
+
+  <!-- 右：众核芯片 -->
+  <text x="690" y="90" text-anchor="middle" font-size="15" font-weight="bold" fill="#2c3e50">形态二：单芯片众核（硅片层）</text>
+  <text x="690" y="108" text-anchor="middle" font-size="11" fill="#888">Form 2: many-core on one die — silicon scale</text>
+
+  <!-- 服务器下发 -->
+  <rect x="770" y="122" width="120" height="44" rx="6" fill="#8e44ad"/>
+  <text x="830" y="141" text-anchor="middle" font-size="11" fill="#fff">服务器 disk</text>
+  <text x="830" y="157" text-anchor="middle" font-size="9" fill="#e8daef">规则包 + 签名</text>
+
+  <!-- 芯片 die -->
+  <rect x="520" y="180" width="340" height="240" rx="12" fill="#34495e" stroke="#2c3e50" stroke-width="3"/>
+  <text x="690" y="202" text-anchor="middle" font-size="12" fill="#ecf0f1">同构核阵列 · 一种掩膜一种验证</text>
+  <text x="690" y="218" font-size="9" fill="#95a5a6" text-anchor="middle">identical cores — one mask, one verification</text>
+
+  <!-- 3x2 核网格：硬件同构，内容异构 -->
+  <g font-size="10">
+    <rect x="540" y="230" width="95" height="75" rx="5" fill="#2980b9"/>
+    <text x="587" y="252" text-anchor="middle" fill="#fff">核 Core 1</text>
+    <text x="587" y="270" text-anchor="middle" fill="#d6eaf8">农业规则包</text>
+    <text x="587" y="286" text-anchor="middle" font-size="8" fill="#d6eaf8">agriculture</text>
+
+    <rect x="645" y="230" width="95" height="75" rx="5" fill="#2980b9"/>
+    <text x="692" y="252" text-anchor="middle" fill="#fff">核 Core 2</text>
+    <text x="692" y="270" text-anchor="middle" fill="#d6eaf8">天气规则包</text>
+    <text x="692" y="286" text-anchor="middle" font-size="8" fill="#d6eaf8">weather</text>
+
+    <rect x="750" y="230" width="95" height="75" rx="5" fill="#e67e22"/>
+    <text x="797" y="252" text-anchor="middle" fill="#fff">核 Core 3</text>
+    <text x="797" y="270" text-anchor="middle" fill="#fdebd0">路由/分诊</text>
+    <text x="797" y="286" text-anchor="middle" font-size="8" fill="#fdebd0">router</text>
+
+    <rect x="540" y="320" width="95" height="75" rx="5" fill="#2980b9"/>
+    <text x="587" y="342" text-anchor="middle" fill="#fff">核 Core 4</text>
+    <text x="587" y="360" text-anchor="middle" fill="#d6eaf8">物理规则包</text>
+    <text x="587" y="376" text-anchor="middle" font-size="8" fill="#d6eaf8">physics</text>
+
+    <rect x="645" y="320" width="95" height="75" rx="5" fill="#7f8c8d"/>
+    <text x="692" y="342" text-anchor="middle" fill="#fff">核 Core 5</text>
+    <text x="692" y="360" text-anchor="middle" fill="#ecf0f1">空闲·待分配</text>
+    <text x="692" y="376" text-anchor="middle" font-size="8" fill="#ecf0f1">idle</text>
+
+    <rect x="750" y="320" width="95" height="75" rx="5" fill="#7f8c8d"/>
+    <text x="797" y="342" text-anchor="middle" fill="#fff">核 Core 6</text>
+    <text x="797" y="360" text-anchor="middle" fill="#ecf0f1">空闲·待分配</text>
+    <text x="797" y="376" text-anchor="middle" font-size="8" fill="#ecf0f1">idle</text>
+  </g>
+
+  <!-- 下发箭头 -->
+  <path d="M 830 166 C 830 190, 800 200, 797 225" fill="none" stroke="#8e44ad" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#f7a)"/>
+  <path d="M 810 166 C 780 195, 720 205, 697 225" fill="none" stroke="#8e44ad" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#f7a)"/>
+  <text x="620" y="145" text-anchor="middle" font-size="9" fill="#8e44ad">iram 预加载：下发即分配角色</text>
+  <text x="620" y="160" text-anchor="middle" font-size="8" fill="#b07cc6">（版本指纹+签名校验 signed + fingerprinted）</text>
+
+  <text x="690" y="450" text-anchor="middle" font-size="11" fill="#555">架构相同，flash 不同 —— 异构异在内容不在硅</text>
+  <text x="690" y="468" text-anchor="middle" font-size="9" fill="#999">same silicon, different flash — heterogeneity in content, not in hardware</text>
+
+  <!-- 底部横幅 -->
+  <rect x="35" y="505" width="850" height="115" rx="8" fill="#2c3e50"/>
+  <text x="460" y="533" text-anchor="middle" font-size="14" fill="#fff">同构硬件 + 异构内容 = 皮层同构的硅片版</text>
+  <text x="460" y="553" text-anchor="middle" font-size="11" fill="#bdc3c7">Homogeneous hardware + heterogeneous content — cortical isomorphism in silicon</text>
+  <text x="460" y="580" text-anchor="middle" font-size="12" fill="#fff">功能特化来自连接和内容，不来自单元结构 —— 大脑皮层如此，MCU 编队如此，众核芯片也如此</text>
+  <text x="460" y="599" text-anchor="middle" font-size="10" fill="#bdc3c7">Specialization comes from wiring and content, not from unit structure — true of cortex, MCU fleets, and many-core chips alike</text>
+</svg>

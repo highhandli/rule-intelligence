@@ -1,0 +1,36 @@
+{
+  "format": "season_runner_config.v1",
+  "season": "r32",
+  "base_holdout": "r32_5000_sameholdout",
+  "output_dir_name": "r32_r32_5000_sameholdout",
+  "artifact_prefix": "r32r32",
+  "evidence_tag": "r32r32",
+  "approver": "oracle_r32_r32_5000_sameholdout_operator",
+  "checkpoint_interval": 50,
+  "embed_checkpoint_records": false,
+  "sparse_growth_export": true,
+  "behavior_only_combined_sha256": null,
+  "freeze_manifest_path": "evidence/r32_freeze_manifest.json",
+  "runner_module": "examples/r32_season_runner.py",
+  "amendment_added_runner": "examples/r32_season_runner.py",
+  "frozen_file_count": 191,
+  "corpus_file_name": "r32_holdout_corpus_5000.json",
+  "corpus_id_prefix": "h32",
+  "expected_corpus_bytes": null,
+  "expected_corpus_sha256": null,
+  "firing_order_document": "r32-FO-DEVIN-001.md",
+  "cost_controls": {
+    "checkpoint_record_embedding": "disabled; shard refs plus record root retain recoverability without duplicating every row in checkpoints",
+    "oracle_matrix_policy": "streaming rows inherited from the season-generic runner; no whole-matrix materialization",
+    "growth_observability_export": "sparse v2 export preserves node/event ids, chain hashes, exact row joins and provenance while replacing repeated verbose payloads with counts/digests",
+    "r30_waterline": {
+      "artifact_bytes_per_row_max": 35001,
+      "rss_peak_bytes_max": 193000000
+    }
+  },
+  "fire_gate": {
+    "required_authorization_document": "r32-FO-DEVIN-001.md",
+    "construction_authorization_alone_is_insufficient": true,
+    "corpus_not_present_before_firing_order": true
+  }
+}

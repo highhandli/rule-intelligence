@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 700" font-family="Microsoft YaHei, PingFang SC, sans-serif">
+  <rect width="920" height="700" fill="#fafaf8"/>
+  <text x="460" y="32" text-anchor="middle" font-size="20" font-weight="bold" fill="#222">五公式：规则体系的最小语法</text>
+  <text x="460" y="52" text-anchor="middle" font-size="13" fill="#777">The Five Formulas: A Minimal Grammar of the Rule System</text>
+
+  <!-- 公式1 -->
+  <rect x="60" y="68" width="800" height="112" rx="8" fill="#fff" stroke="#2980b9" stroke-width="2"/>
+  <text x="80" y="94" font-size="15" font-weight="bold" fill="#2980b9">公式 1</text>
+  <text x="150" y="94" font-size="15" fill="#222" font-family="Consolas, monospace">规则A = 占位符A + 槽位A</text>
+  <text x="150" y="112" font-size="10" fill="#999" font-family="Consolas, monospace">Rule A = Placeholder A + Slot A</text>
+  <text x="150" y="134" font-size="12" fill="#555">输入"查询二棚湿度" → 占位符命中，槽位绑 棚号=2 → 执行取数</text>
+  <text x="150" y="151" font-size="10" fill="#999">"Query greenhouse 2 humidity" → placeholder hits, slot binds id=2 → execute</text>
+  <text x="150" y="170" font-size="11" fill="#999">槽位=变量，占位符=骨架 —— 一条规则就是一句带空的话 / a rule is a sentence with blanks</text>
+
+  <!-- 公式2 -->
+  <rect x="60" y="192" width="800" height="112" rx="8" fill="#fff" stroke="#27ae60" stroke-width="2"/>
+  <text x="80" y="218" font-size="15" font-weight="bold" fill="#27ae60">公式 2</text>
+  <text x="150" y="218" font-size="15" fill="#222" font-family="Consolas, monospace">规则B =（占位符A | 占位符B）+ 槽位A</text>
+  <text x="150" y="236" font-size="10" fill="#999" font-family="Consolas, monospace">Rule B = (Placeholder A | Placeholder B) + Slot A</text>
+  <text x="150" y="258" font-size="12" fill="#555">"查湿度" / "湿度多少" / "测测湿度" → 不同说法共享同一组槽位与执行</text>
+  <text x="150" y="275" font-size="10" fill="#999">different phrasings share the same slot binding and execution</text>
+  <text x="150" y="294" font-size="11" fill="#999">| 是"或"：多个壳，一个核 —— 表达的自由度，执行的确定性 / many shells, one core</text>
+
+  <!-- 公式3 -->
+  <rect x="60" y="316" width="800" height="112" rx="8" fill="#fff" stroke="#e67e22" stroke-width="2"/>
+  <text x="80" y="342" font-size="15" font-weight="bold" fill="#e67e22">公式 3</text>
+  <text x="150" y="342" font-size="15" fill="#222" font-family="Consolas, monospace">规则C = 规则A + 规则B</text>
+  <text x="150" y="360" font-size="10" fill="#999" font-family="Consolas, monospace">Rule C = Rule A + Rule B</text>
+  <text x="150" y="382" font-size="12" fill="#555">"double:count:xxx!" → count 子规则先算 3，double 父规则整合 3×2=6</text>
+  <text x="150" y="399" font-size="10" fill="#999">child rule counts 3 first, parent integrates 3×2=6 — decompose down, integrate up</text>
+  <text x="150" y="418" font-size="11" fill="#999">+ 是"组合"不是加法：下行分解委派，上行整合结果 / composition, not addition</text>
+
+  <!-- 公式4 -->
+  <rect x="60" y="440" width="800" height="112" rx="8" fill="#fff" stroke="#c0392b" stroke-width="2"/>
+  <text x="80" y="466" font-size="15" font-weight="bold" fill="#c0392b">公式 4</text>
+  <text x="150" y="466" font-size="15" fill="#222" font-family="Consolas, monospace">规则C = 规则A | 规则B</text>
+  <text x="150" y="484" font-size="10" fill="#999" font-family="Consolas, monospace">Rule C = Rule A | Rule B</text>
+  <text x="150" y="506" font-size="12" fill="#555">同一入口，按输入分流到不同子规则——快配对失败回退详细配对，再败回退公搜</text>
+  <text x="150" y="523" font-size="10" fill="#999">one entry, input dispatched to whichever child hits — fallback chains are born here</text>
+  <text x="150" y="542" font-size="11" fill="#999">规则C也可以是规则A，也可以是规则B —— 循环闭合 / C can serve as a new A or B: closure</text>
+
+  <!-- 公式5 -->
+  <rect x="60" y="564" width="800" height="112" rx="8" fill="#fff" stroke="#8e44ad" stroke-width="2"/>
+  <text x="80" y="590" font-size="15" font-weight="bold" fill="#8e44ad">公式 5</text>
+  <text x="150" y="590" font-size="15" fill="#222" font-family="Consolas, monospace">学习公式：未能处理 → shadow → 候选 → 结晶门 → 入库</text>
+  <text x="150" y="608" font-size="10" fill="#999" font-family="Consolas, monospace">Learning: unhandled → shadow → candidate → crystallization gate → rule base</text>
+  <text x="150" y="630" font-size="12" fill="#555">"查询九号棚湿度"未命中 → 进 shadow 带死亡坐标 → 候选规则过门 → 树长高/变矮/变宽</text>
+  <text x="150" y="647" font-size="10" fill="#999">a miss enters shadow with its death coordinates; approved candidates grow the tree</text>
+  <text x="150" y="666" font-size="11" fill="#999">前四条管"规则是什么"，这一条管"规则从哪来" / the first four define rules; this one breeds them</text>
+</svg>

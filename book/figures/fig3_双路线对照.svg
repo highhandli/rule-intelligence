@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 640" font-family="Microsoft YaHei, PingFang SC, sans-serif">
+  <defs>
+    <marker id="f3a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#555"/>
+    </marker>
+    <marker id="f3b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2980b9"/>
+    </marker>
+  </defs>
+  <rect width="920" height="640" fill="#fafaf8"/>
+  <text x="460" y="32" text-anchor="middle" font-size="20" font-weight="bold" fill="#222">同一原理，两条路线：循环发生在哪一层</text>
+  <text x="460" y="52" text-anchor="middle" font-size="13" fill="#777">One Principle, Two Paths: Which Layer the Loop Lives In</text>
+
+  <!-- 左：深度学习 -->
+  <rect x="35" y="75" width="410" height="480" rx="10" fill="#fff" stroke="#7f8c8d" stroke-width="1.5"/>
+  <text x="240" y="102" text-anchor="middle" font-size="16" font-weight="bold" fill="#2c3e50">深度学习</text>
+  <text x="240" y="120" text-anchor="middle" font-size="12" fill="#888">Deep Learning</text>
+
+  <!-- 神经网络示意：三层节点 -->
+  <g stroke="#bbb" stroke-width="1">
+    <line x1="120" y1="170" x2="220" y2="150"/><line x1="120" y1="170" x2="220" y2="200"/><line x1="120" y1="170" x2="220" y2="250"/>
+    <line x1="120" y1="230" x2="220" y2="150"/><line x1="120" y1="230" x2="220" y2="200"/><line x1="120" y1="230" x2="220" y2="250"/>
+    <line x1="220" y1="150" x2="320" y2="170"/><line x1="220" y1="150" x2="320" y2="230"/>
+    <line x1="220" y1="200" x2="320" y2="170"/><line x1="220" y1="200" x2="320" y2="230"/>
+    <line x1="220" y1="250" x2="320" y2="170"/><line x1="220" y1="250" x2="320" y2="230"/>
+  </g>
+  <circle cx="120" cy="170" r="10" fill="#95a5a6"/><circle cx="120" cy="230" r="10" fill="#95a5a6"/>
+  <circle cx="220" cy="150" r="10" fill="#7f8c8d"/><circle cx="220" cy="200" r="10" fill="#7f8c8d"/><circle cx="220" cy="250" r="10" fill="#7f8c8d"/>
+  <circle cx="320" cy="170" r="10" fill="#95a5a6"/><circle cx="320" cy="230" r="10" fill="#95a5a6"/>
+  <text x="240" y="285" text-anchor="middle" font-size="11" fill="#999">乘加点位的全连接层叠 / layers of multiply-add dots, fully connected</text>
+
+  <!-- 左列四行对照 -->
+  <text x="60" y="325" font-size="13" font-weight="bold" fill="#2c3e50">简单单元：乘加（无含义）</text>
+  <text x="60" y="342" font-size="11" fill="#888">Unit: multiply-add — meaningless in itself</text>
+  <text x="60" y="372" font-size="13" font-weight="bold" fill="#2c3e50">循环方式：层叠前向传播</text>
+  <text x="60" y="389" font-size="11" fill="#888">Loop: stacked forward propagation</text>
+  <text x="60" y="419" font-size="13" font-weight="bold" fill="#2c3e50">复杂性来源：参数规模</text>
+  <text x="60" y="436" font-size="11" fill="#888">Complexity from: parameter count</text>
+  <text x="60" y="466" font-size="13" font-weight="bold" fill="#c0392b">循环在黑盒里：不可审计</text>
+  <text x="60" y="483" font-size="11" fill="#c0392b">Loop inside a black box — no audit trail</text>
+  <text x="60" y="520" font-size="12" fill="#555">泛化强，血缘弱</text>
+  <text x="60" y="538" font-size="11" fill="#888">strong generalization, weak lineage</text>
+
+  <!-- 右：规则体系 -->
+  <rect x="475" y="75" width="410" height="480" rx="10" fill="#fff" stroke="#2980b9" stroke-width="2"/>
+  <text x="680" y="102" text-anchor="middle" font-size="16" font-weight="bold" fill="#2980b9">规则体系</text>
+  <text x="680" y="120" text-anchor="middle" font-size="12" fill="#888">The Rule System</text>
+
+  <!-- 规则组合示意 A+B→C 循环 -->
+  <rect x="520" y="150" width="100" height="40" rx="6" fill="#2980b9"/>
+  <text x="570" y="175" text-anchor="middle" font-size="13" fill="#fff">规则A / Rule A</text>
+  <rect x="520" y="215" width="100" height="40" rx="6" fill="#27ae60"/>
+  <text x="570" y="240" text-anchor="middle" font-size="13" fill="#fff">规则B / Rule B</text>
+  <rect x="740" y="182" width="110" height="40" rx="6" fill="#e67e22"/>
+  <text x="795" y="207" text-anchor="middle" font-size="13" fill="#fff">规则C / Rule C</text>
+  <line x1="620" y1="170" x2="735" y2="195" stroke="#555" stroke-width="2" marker-end="url(#f3a)"/>
+  <line x1="620" y1="235" x2="735" y2="210" stroke="#555" stroke-width="2" marker-end="url(#f3a)"/>
+  <path d="M 795 222 C 795 262, 590 270, 548 257" fill="none" stroke="#2980b9" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#f3b)"/>
+  <text x="680" y="296" text-anchor="middle" font-size="10" fill="#2980b9">C 又成为新的 A/B——闭包循环 / C becomes a new A or B: closure</text>
+
+  <!-- 右列四行对照 -->
+  <text x="500" y="325" font-size="13" font-weight="bold" fill="#2c3e50">简单单元：匹配+脚本（每步有语义）</text>
+  <text x="500" y="342" font-size="11" fill="#888">Unit: match + script — every step meaningful</text>
+  <text x="500" y="372" font-size="13" font-weight="bold" fill="#2c3e50">循环方式：公式3递归组合</text>
+  <text x="500" y="389" font-size="11" fill="#888">Loop: recursive composition (Formula 3)</text>
+  <text x="500" y="419" font-size="13" font-weight="bold" fill="#2c3e50">复杂性来源：组合深度</text>
+  <text x="500" y="436" font-size="11" fill="#888">Complexity from: composition depth</text>
+  <text x="500" y="466" font-size="13" font-weight="bold" fill="#27ae60">循环每一步可审计、可回放</text>
+  <text x="500" y="483" font-size="11" fill="#27ae60">Every loop step auditable and replayable</text>
+  <text x="500" y="520" font-size="12" fill="#555">泛化弱，血缘强</text>
+  <text x="500" y="538" font-size="11" fill="#888">weak generalization, strong lineage</text>
+
+  <!-- 底部横幅 -->
+  <rect x="35" y="575" width="850" height="50" rx="8" fill="#2c3e50"/>
+  <text x="460" y="596" text-anchor="middle" font-size="14" fill="#fff">同一原理：简单方法 × 多次循环 = 复杂智能 —— 差别只在循环发生在哪一层</text>
+  <text x="460" y="615" text-anchor="middle" font-size="11" fill="#bdc3c7">Same principle: simple means × many iterations = complex intelligence. The only difference is where the loop lives.</text>
+</svg>

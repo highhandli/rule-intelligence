@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 560" font-family="Microsoft YaHei, PingFang SC, sans-serif">
+  <defs>
+    <marker id="a8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#555"/>
+    </marker>
+  </defs>
+  <rect width="920" height="560" fill="#fafaf8"/>
+  <text x="460" y="32" text-anchor="middle" font-size="20" font-weight="bold" fill="#222">分层错误观：错误有指定的楼层</text>
+  <text x="460" y="52" text-anchor="middle" font-size="13" fill="#777">The Layered View of Errors: Every Error Has Its Designated Floor</text>
+
+  <!-- 三层 -->
+  <rect x="80" y="72" width="590" height="120" rx="10" fill="#e67e22"/>
+  <text x="110" y="102" font-size="16" fill="#fff" font-weight="bold">提案层（允许犯错）Proposal layer — errors allowed</text>
+  <text x="110" y="128" font-size="12" fill="#fdebd0">LLM 起草 · 手工编写 · 模板 · 统计挖掘</text>
+  <text x="110" y="146" font-size="10" fill="#fdebd0">drafted by LLM, hand, template, or statistical mining</text>
+  <text x="110" y="170" font-size="12" fill="#fdebd0">幻觉在这里是原料——胡说八道只是一种候选 / hallucination is raw material here</text>
+
+  <rect x="80" y="222" width="590" height="120" rx="10" fill="#c0392b"/>
+  <text x="110" y="252" font-size="16" fill="#fff" font-weight="bold">闸门层（证伪分拣）Gate layer — falsification sorting</text>
+  <text x="110" y="278" font-size="12" fill="#f5b7b1">结晶门：回放验证 → 具名审批 → 血缘登记</text>
+  <text x="110" y="296" font-size="10" fill="#f5b7b1">crystallization gate: replay verification → named approval → lineage registration</text>
+  <text x="110" y="320" font-size="12" fill="#f5b7b1">频次可以触发立项，不能证明正确 / frequency triggers a project, never proves correctness</text>
+
+  <rect x="80" y="372" width="590" height="120" rx="10" fill="#27ae60"/>
+  <text x="110" y="402" font-size="16" fill="#fff" font-weight="bold">承诺层（零错误）Commitment layer — zero errors</text>
+  <text x="110" y="428" font-size="12" fill="#d5f5e3">结晶入库的规则：答不了就 fail-closed，绝不许编</text>
+  <text x="110" y="446" font-size="10" fill="#d5f5e3">crystallized rules: fail-closed when unable — never invent</text>
+  <text x="110" y="468" font-size="12" fill="#d5f5e3">错误在这里是事故——可立案、可回放、可撤销、可追责</text>
+  <text x="110" y="485" font-size="9" fill="#d5f5e3">an error here is an incident: fileable, replayable, revocable, accountable</text>
+
+  <!-- 下行箭头 -->
+  <line x1="370" y1="192" x2="370" y2="220" stroke="#555" stroke-width="2.5" marker-end="url(#a8)"/>
+  <line x1="370" y1="342" x2="370" y2="370" stroke="#555" stroke-width="2.5" marker-end="url(#a8)"/>
+  <text x="385" y="212" font-size="11" fill="#777">候选提交 submit</text>
+  <text x="385" y="362" font-size="11" fill="#777">过门入库 admit</text>
+
+  <!-- 对照：深度学习 -->
+  <rect x="710" y="72" width="180" height="420" rx="10" fill="#7f8c8d"/>
+  <text x="800" y="102" text-anchor="middle" font-size="15" fill="#fff" font-weight="bold">对照：深度学习</text>
+  <text x="800" y="120" text-anchor="middle" font-size="10" fill="#ecf0f1">Deep learning</text>
+  <text x="800" y="152" text-anchor="middle" font-size="12" fill="#ecf0f1">没有楼层</text>
+  <text x="800" y="168" text-anchor="middle" font-size="9" fill="#d5dbdb">no floors</text>
+  <text x="800" y="212" text-anchor="middle" font-size="12" fill="#ecf0f1">联想即输出</text>
+  <text x="800" y="228" text-anchor="middle" font-size="9" fill="#d5dbdb">association is output</text>
+  <text x="800" y="272" text-anchor="middle" font-size="12" fill="#ecf0f1">错误混在正确答案里</text>
+  <text x="800" y="288" text-anchor="middle" font-size="9" fill="#d5dbdb">errors mixed into correct answers</text>
+  <text x="800" y="332" text-anchor="middle" font-size="12" fill="#ecf0f1">无门可守</text>
+  <text x="800" y="348" text-anchor="middle" font-size="9" fill="#d5dbdb">no gate to hold</text>
+  <text x="800" y="392" text-anchor="middle" font-size="12" fill="#ecf0f1">错了无法回放</text>
+  <text x="800" y="408" text-anchor="middle" font-size="9" fill="#d5dbdb">no replay, no accountability</text>
+  <text x="800" y="440" text-anchor="middle" font-size="12" fill="#ecf0f1">无法追责</text>
+
+  <!-- 底部注释 -->
+  <text x="460" y="525" text-anchor="middle" font-size="12" fill="#555">机制事实：不能绕过审核。非机制事实：审核过≠不会错——分层把错误从统计 noise 变成可追的组织事故</text>
+  <text x="460" y="543" text-anchor="middle" font-size="10" fill="#999">Mechanism fact: review cannot be bypassed. Not a mechanism fact: reviewed ≠ error-free — layering turns error from statistical noise into a traceable organizational incident</text>
+</svg>

@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 600" font-family="Microsoft YaHei, PingFang SC, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2c3e50"/>
+    </marker>
+    <marker id="arrB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2980b9"/>
+    </marker>
+    <marker id="arrG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#999"/>
+    </marker>
+  </defs>
+  <rect width="920" height="600" fill="#fafaf8"/>
+  <text x="460" y="32" text-anchor="middle" font-size="20" font-weight="bold" fill="#222">上下行时序：double:count:xxx! 的一次完整往返</text>
+  <text x="460" y="52" text-anchor="middle" font-size="13" fill="#777">Down-Up Sequence: One Round Trip of double:count:xxx!</text>
+
+  <!-- 泳道 -->
+  <line x1="180" y1="100" x2="180" y2="500" stroke="#bbb" stroke-width="2"/>
+  <line x1="450" y1="100" x2="450" y2="500" stroke="#bbb" stroke-width="2"/>
+  <line x1="720" y1="100" x2="720" y2="500" stroke="#bbb" stroke-width="2"/>
+  <rect x="110" y="64" width="140" height="40" rx="6" fill="#2c3e50"/>
+  <text x="180" y="82" text-anchor="middle" font-size="13" fill="#fff">用户/调用方</text>
+  <text x="180" y="97" text-anchor="middle" font-size="9" fill="#bdc3c7">Caller</text>
+  <rect x="380" y="64" width="140" height="40" rx="6" fill="#2980b9"/>
+  <text x="450" y="82" text-anchor="middle" font-size="13" fill="#fff">父节点 double</text>
+  <text x="450" y="97" text-anchor="middle" font-size="9" fill="#d6eaf8">Parent node</text>
+  <rect x="650" y="64" width="140" height="40" rx="6" fill="#27ae60"/>
+  <text x="720" y="82" text-anchor="middle" font-size="13" fill="#fff">子节点 count</text>
+  <text x="720" y="97" text-anchor="middle" font-size="9" fill="#d5f5e3">Child node</text>
+
+  <!-- 1 下行：输入 -->
+  <line x1="180" y1="150" x2="445" y2="150" stroke="#2c3e50" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="312" y="142" text-anchor="middle" font-size="13" fill="#2c3e50">① 输入 "double:count:xxx!"</text>
+
+  <!-- 2 父解析：委派 -->
+  <line x1="450" y1="205" x2="715" y2="205" stroke="#2980b9" stroke-width="2" marker-end="url(#arrB)"/>
+  <text x="582" y="190" text-anchor="middle" font-size="13" fill="#2980b9">② 下行委派 call count，传 "xxx!"</text>
+  <text x="582" y="222" text-anchor="middle" font-size="10" fill="#7f8c8d">分解：父只懂"双倍"，不会"计数" / decompose: parent knows doubling, not counting</text>
+
+  <!-- 3 子执行 -->
+  <rect x="700" y="240" width="40" height="70" fill="#d5f5e3" stroke="#27ae60"/>
+  <text x="750" y="252" font-size="11" fill="#27ae60">③ 本地执行</text>
+  <text x="750" y="268" font-size="10" fill="#27ae60">local exec</text>
+  <text x="750" y="286" font-size="11" fill="#27ae60">数 x → 3</text>
+  <text x="750" y="304" font-size="9" fill="#7f8c8d">（子不见父变量）</text>
+  <text x="750" y="317" font-size="8" fill="#7f8c8d">scoped isolation</text>
+
+  <!-- 拟议部分 -->
+  <line x1="450" y1="272" x2="695" y2="272" stroke="#999" stroke-width="1.5" stroke-dasharray="2,4" marker-end="url(#arrG)"/>
+  <text x="572" y="262" text-anchor="middle" font-size="10" fill="#999">（拟议）超时监控/仲裁上报 proposed: timeout supervision</text>
+
+  <!-- 4 上行：结果返回 -->
+  <line x1="715" y1="350" x2="455" y2="350" stroke="#2980b9" stroke-width="2" stroke-dasharray="8,4" marker-end="url(#arrB)"/>
+  <text x="585" y="335" text-anchor="middle" font-size="13" fill="#2980b9">④ 上行整合 child_result = 3</text>
+  <text x="585" y="368" text-anchor="middle" font-size="10" fill="#7f8c8d">integrate upward: result carried back into parent scope</text>
+
+  <!-- 5 父计算 -->
+  <rect x="430" y="390" width="40" height="50" fill="#d6eaf8" stroke="#2980b9"/>
+  <text x="482" y="405" font-size="12" fill="#2980b9">⑤ 父完成自己的一半：3 × 2 = 6</text>
+  <text x="482" y="421" font-size="9" fill="#7f8c8d">parent does its own half</text>
+
+  <!-- 6 返回用户 -->
+  <line x1="445" y1="470" x2="185" y2="470" stroke="#2c3e50" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="315" y="455" text-anchor="middle" font-size="13" fill="#2c3e50">⑥ 输出 6（带血缘：子结果3 × 父规则double）</text>
+  <text x="315" y="488" text-anchor="middle" font-size="10" fill="#7f8c8d">output 6 — with lineage: child result 3 × parent rule double</text>
+
+  <!-- 图例 -->
+  <rect x="60" y="510" width="800" height="74" rx="6" fill="#fff" stroke="#ccc"/>
+  <line x1="80" y1="533" x2="130" y2="533" stroke="#2980b9" stroke-width="2"/>
+  <text x="140" y="537" font-size="11" fill="#333">实线：已实现的本地父子调用（dsl_llm 现存机制）solid: implemented parent-child call</text>
+  <line x1="80" y1="562" x2="130" y2="562" stroke="#2980b9" stroke-width="2" stroke-dasharray="8,4"/>
+  <text x="140" y="566" font-size="11" fill="#333">长虚线：上行整合返回值 dashed: upward integration</text>
+  <line x1="520" y1="562" x2="570" y2="562" stroke="#999" stroke-width="1.5" stroke-dasharray="2,4"/>
+  <text x="580" y="566" font-size="11" fill="#333">点线：拟议设计 dotted: proposed</text>
+</svg>

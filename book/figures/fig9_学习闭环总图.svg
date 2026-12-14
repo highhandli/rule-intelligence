@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 640" font-family="Microsoft YaHei, PingFang SC, sans-serif">
+  <defs>
+    <marker id="a9" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2c3e50"/>
+    </marker>
+  </defs>
+  <rect width="920" height="640" fill="#fafaf8"/>
+  <text x="460" y="32" text-anchor="middle" font-size="20" font-weight="bold" fill="#222">学习闭环总图：废气变原料，失败变器官</text>
+  <text x="460" y="52" text-anchor="middle" font-size="13" fill="#777">The Learning Loop: Exhaust Becomes Fuel, Failure Becomes Organ</text>
+
+  <!-- 1 边缘执行 -->
+  <rect x="380" y="75" width="170" height="64" rx="8" fill="#27ae60"/>
+  <text x="465" y="99" text-anchor="middle" font-size="14" fill="#fff" font-weight="bold">① 边缘执行</text>
+  <text x="465" y="117" text-anchor="middle" font-size="10" fill="#d5f5e3">规则库上岗，MCU 可跑</text>
+  <text x="465" y="132" text-anchor="middle" font-size="8" fill="#d5f5e3">edge execution — MCU-grade</text>
+
+  <!-- 2 观测/shadow -->
+  <rect x="650" y="195" width="180" height="64" rx="8" fill="#8e44ad"/>
+  <text x="740" y="219" text-anchor="middle" font-size="14" fill="#fff" font-weight="bold">② 观测与 shadow</text>
+  <text x="740" y="237" text-anchor="middle" font-size="10" fill="#e8daef">未命中/未能处理 带死亡坐标</text>
+  <text x="740" y="252" text-anchor="middle" font-size="8" fill="#e8daef">misses logged with death coordinates</text>
+
+  <!-- 3 候选生成 -->
+  <rect x="650" y="355" width="180" height="64" rx="8" fill="#e67e22"/>
+  <text x="740" y="379" text-anchor="middle" font-size="14" fill="#fff" font-weight="bold">③ 候选生成</text>
+  <text x="740" y="397" text-anchor="middle" font-size="10" fill="#fdebd0">手工/模板/LLM 起草/统计</text>
+  <text x="740" y="412" text-anchor="middle" font-size="8" fill="#fdebd0">candidates: hand, template, LLM, statistics</text>
+
+  <!-- 4 结晶门 -->
+  <rect x="380" y="445" width="170" height="64" rx="8" fill="#c0392b"/>
+  <text x="465" y="469" text-anchor="middle" font-size="14" fill="#fff" font-weight="bold">④ 结晶门</text>
+  <text x="465" y="487" text-anchor="middle" font-size="10" fill="#f5b7b1">回放验证 + 具名审批 + 血缘</text>
+  <text x="465" y="502" text-anchor="middle" font-size="7" fill="#f5b7b1">crystallization gate: replay · approval · lineage</text>
+
+  <!-- 5 入库生效 -->
+  <rect x="90" y="355" width="180" height="64" rx="8" fill="#2980b9"/>
+  <text x="180" y="379" text-anchor="middle" font-size="14" fill="#fff" font-weight="bold">⑤ 入库即生效</text>
+  <text x="180" y="397" text-anchor="middle" font-size="10" fill="#d6eaf8">三类手术：插入/调准/提升</text>
+  <text x="180" y="412" text-anchor="middle" font-size="8" fill="#d6eaf8">admitted = live: insert / reroute / hoist</text>
+
+  <!-- 6 分发 -->
+  <rect x="90" y="195" width="180" height="64" rx="8" fill="#16a085"/>
+  <text x="180" y="219" text-anchor="middle" font-size="14" fill="#fff" font-weight="bold">⑥ 下发边缘</text>
+  <text x="180" y="237" text-anchor="middle" font-size="10" fill="#d1f2eb">规则包=重新分配角色</text>
+  <text x="180" y="252" text-anchor="middle" font-size="8" fill="#d1f2eb">rule packs redeployed — roles reassigned</text>
+
+  <!-- 环形箭头 -->
+  <path d="M 550 107 C 630 110, 700 140, 728 192" fill="none" stroke="#2c3e50" stroke-width="2.5" marker-end="url(#a9)"/>
+  <line x1="740" y1="261" x2="740" y2="350" stroke="#2c3e50" stroke-width="2.5" marker-end="url(#a9)"/>
+  <path d="M 715 419 C 660 460, 600 474, 553 477" fill="none" stroke="#2c3e50" stroke-width="2.5" marker-end="url(#a9)"/>
+  <path d="M 378 477 C 310 471, 250 450, 212 421" fill="none" stroke="#2c3e50" stroke-width="2.5" marker-end="url(#a9)"/>
+  <line x1="180" y1="350" x2="180" y2="264" stroke="#2c3e50" stroke-width="2.5" marker-end="url(#a9)"/>
+  <path d="M 212 192 C 255 140, 320 112, 378 108" fill="none" stroke="#2c3e50" stroke-width="2.5" marker-end="url(#a9)"/>
+
+  <!-- 中心注 -->
+  <text x="460" y="265" text-anchor="middle" font-size="15" font-weight="bold" fill="#2c3e50">一圈闭合 / one closed loop：</text>
+  <text x="460" y="288" text-anchor="middle" font-size="12" fill="#555">执行产生失败 → 失败生产原料</text>
+  <text x="460" y="306" text-anchor="middle" font-size="10" fill="#999">execution breeds failure → failure breeds material</text>
+  <text x="460" y="328" text-anchor="middle" font-size="12" fill="#555">→ 原料生成候选 → 门控筛选</text>
+  <text x="460" y="346" text-anchor="middle" font-size="10" fill="#999">→ material breeds candidates → the gate selects</text>
+  <text x="460" y="368" text-anchor="middle" font-size="12" fill="#555">→ 入库改变执行 → 新的失败</text>
+  <text x="460" y="386" text-anchor="middle" font-size="10" fill="#999">→ admission changes execution → new failures</text>
+
+  <!-- 底部纪律 -->
+  <rect x="60" y="545" width="800" height="74" rx="6" fill="#fff" stroke="#ccc"/>
+  <text x="80" y="568" font-size="12" fill="#333">铁律：③可以自由犯错（提案层），④之前候选对世界零影响；</text>
+  <text x="80" y="585" font-size="12" fill="#333">只有④能放行——频次可触发立项，不能证明正确。审核慢是特性。</text>
+  <text x="80" y="605" font-size="9" fill="#999">Iron rule: ③ may err freely; before ④ candidates have zero effect on the world. Only ④ admits. Slow review is a feature.</text>
+</svg>

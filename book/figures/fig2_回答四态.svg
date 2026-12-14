@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 610" font-family="Microsoft YaHei, PingFang SC, sans-serif">
+  <defs>
+    <marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2c3e50"/>
+    </marker>
+  </defs>
+  <rect width="920" height="610" fill="#fafaf8"/>
+  <text x="460" y="32" text-anchor="middle" font-size="20" font-weight="bold" fill="#222">回答四态：一道物理题的四种命运</text>
+  <text x="460" y="52" text-anchor="middle" font-size="13" fill="#777">The Four Answer States: Four Fates of One Physics Problem</text>
+
+  <!-- 输入 -->
+  <rect x="355" y="68" width="210" height="56" rx="8" fill="#2c3e50"/>
+  <text x="460" y="91" text-anchor="middle" font-size="14" fill="#fff" font-weight="bold">用户提问 / User asks</text>
+  <text x="460" y="111" text-anchor="middle" font-size="11" fill="#bdc3c7">"质量 2kg……求合力"</text>
+
+  <!-- 分流点 -->
+  <line x1="460" y1="124" x2="460" y2="162" stroke="#2c3e50" stroke-width="2"/>
+  <line x1="140" y1="162" x2="775" y2="162" stroke="#2c3e50" stroke-width="2"/>
+  <line x1="140" y1="162" x2="140" y2="196" stroke="#2c3e50" stroke-width="2" marker-end="url(#a2)"/>
+  <line x1="350" y1="162" x2="350" y2="196" stroke="#2c3e50" stroke-width="2" marker-end="url(#a2)"/>
+  <line x1="565" y1="162" x2="565" y2="196" stroke="#2c3e50" stroke-width="2" marker-end="url(#a2)"/>
+  <line x1="775" y1="162" x2="775" y2="196" stroke="#2c3e50" stroke-width="2" marker-end="url(#a2)"/>
+
+  <!-- 四态卡片 -->
+  <rect x="55" y="202" width="172" height="158" rx="8" fill="#27ae60"/>
+  <text x="141" y="227" text-anchor="middle" font-size="14" fill="#fff" font-weight="bold">answered</text>
+  <text x="141" y="248" text-anchor="middle" font-size="11" fill="#d5f5e3">参数齐全，算得动</text>
+  <text x="141" y="264" text-anchor="middle" font-size="9" fill="#d5f5e3">all parameters present</text>
+  <text x="141" y="288" text-anchor="middle" font-size="11" fill="#fff">完整题 → 20 N</text>
+  <text x="141" y="306" text-anchor="middle" font-size="11" fill="#fff">带推导 + 证据位置</text>
+  <text x="141" y="326" text-anchor="middle" font-size="10" fill="#d5f5e3">换数值 → 6 N（非记忆）</text>
+  <text x="141" y="346" text-anchor="middle" font-size="9" fill="#d5f5e3">recompute — no memorizing</text>
+
+  <rect x="262" y="202" width="172" height="158" rx="8" fill="#2980b9"/>
+  <text x="348" y="227" text-anchor="middle" font-size="14" fill="#fff" font-weight="bold">need_input</text>
+  <text x="348" y="248" text-anchor="middle" font-size="11" fill="#d6eaf8">缺参，只问缺的那个</text>
+  <text x="348" y="264" text-anchor="middle" font-size="9" fill="#d6eaf8">ask only for the missing one</text>
+  <text x="348" y="288" text-anchor="middle" font-size="11" fill="#fff">缺加速度 → 只追问加速度</text>
+  <text x="348" y="306" text-anchor="middle" font-size="11" fill="#fff">不猜、不编、不凑常见值</text>
+  <text x="348" y="326" text-anchor="middle" font-size="10" fill="#d6eaf8">补"3 m/s²" → 按量纲入槽</text>
+  <text x="348" y="346" text-anchor="middle" font-size="9" fill="#d6eaf8">never guess — silence over invention</text>
+
+  <rect x="469" y="202" width="172" height="158" rx="8" fill="#e67e22"/>
+  <text x="555" y="227" text-anchor="middle" font-size="14" fill="#fff" font-weight="bold">no_evidence</text>
+  <text x="555" y="248" text-anchor="middle" font-size="11" fill="#fdebd0">理解了但没货</text>
+  <text x="555" y="264" text-anchor="middle" font-size="9" fill="#fdebd0">understood, but no knowledge</text>
+  <text x="555" y="288" text-anchor="middle" font-size="11" fill="#fff">懂问题，库里无此关系</text>
+  <text x="555" y="306" text-anchor="middle" font-size="11" fill="#fff">诚实滞留，不放行回退</text>
+  <text x="555" y="326" text-anchor="middle" font-size="10" fill="#fdebd0">进 shadow → 学习原料</text>
+  <text x="555" y="346" text-anchor="middle" font-size="9" fill="#fdebd0">to shadow — raw material for learning</text>
+
+  <rect x="676" y="202" width="172" height="158" rx="8" fill="#8e44ad"/>
+  <text x="762" y="227" text-anchor="middle" font-size="14" fill="#fff" font-weight="bold">not_applicable</text>
+  <text x="762" y="248" text-anchor="middle" font-size="11" fill="#e8daef">不归我管</text>
+  <text x="762" y="264" text-anchor="middle" font-size="9" fill="#e8daef">outside my domain</text>
+  <text x="762" y="288" text-anchor="middle" font-size="11" fill="#fff">域外问题</text>
+  <text x="762" y="306" text-anchor="middle" font-size="11" fill="#fff">放行回退给下一层</text>
+  <text x="762" y="326" text-anchor="middle" font-size="10" fill="#e8daef">不是没懂，是分工</text>
+  <text x="762" y="346" text-anchor="middle" font-size="9" fill="#e8daef">not ignorance — division of labor</text>
+
+  <!-- 第三问特别标注 -->
+  <rect x="55" y="392" width="793" height="82" rx="6" fill="#fff" stroke="#c0392b" stroke-width="1.5"/>
+  <text x="75" y="417" font-size="13" fill="#c0392b" font-weight="bold">第三问（干扰项测试）：同时给速度和加速度——速度对求合力是干扰项</text>
+  <text x="75" y="436" font-size="10" fill="#e0a0a0">Q3 distractor test: velocity given alongside acceleration — velocity is irrelevant to net force</text>
+  <text x="75" y="459" font-size="12" fill="#555">系统选择：拒算，并解释为什么。宁愿不答，不可乱答——fail-closed 的最高形态不是沉默，是拒绝被误导。</text>
+
+  <!-- 底部 -->
+  <text x="460" y="520" text-anchor="middle" font-size="13" fill="#555">四态分流的意义：每一种"不答"都有名字、有去向、有后续——失败不是终点，是燃料</text>
+  <text x="460" y="540" text-anchor="middle" font-size="11" fill="#999">Every non-answer has a name, a destination, and a sequel — failure is not an end, it is fuel.</text>
+  <text x="460" y="565" text-anchor="middle" font-size="11" fill="#999">〔事实来源：dsl_llm 工单 §8.9，2026-11-24 Windows 逐条复验记录〕</text>
+  <text x="460" y="583" text-anchor="middle" font-size="9" fill="#bbb">Source: dsl_llm work-order §8.9, verified item by item on Windows, 2026-11-24</text>
+</svg>

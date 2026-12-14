@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 640" font-family="Microsoft YaHei, PingFang SC, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#333"/>
+    </marker>
+    <marker id="arrowR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#c0392b"/>
+    </marker>
+    <marker id="arrowP" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#8e44ad"/>
+    </marker>
+  </defs>
+  <rect width="920" height="640" fill="#fafaf8"/>
+  <text x="460" y="32" text-anchor="middle" font-size="20" font-weight="bold" fill="#222">委派树：归属是树，调用是图</text>
+  <text x="460" y="52" text-anchor="middle" font-size="13" fill="#777">The Delegation Tree: Ownership Is a Tree, Invocation Is a Graph</text>
+
+  <text x="60" y="120" font-size="13" fill="#888">第一层 L1</text>
+  <text x="60" y="265" font-size="13" fill="#888">第二层 L2</text>
+  <text x="60" y="415" font-size="13" fill="#888">第三层 L3</text>
+
+  <!-- 根节点 -->
+  <rect x="385" y="80" width="150" height="56" rx="8" fill="#2c3e50"/>
+  <text x="460" y="103" text-anchor="middle" font-size="15" fill="#fff" font-weight="bold">根节点 Root</text>
+  <text x="460" y="122" text-anchor="middle" font-size="10" fill="#bdc3c7">全局仲裁 · fail-closed 兜底</text>
+
+  <!-- 第二层 -->
+  <rect x="130" y="228" width="150" height="60" rx="8" fill="#2980b9"/>
+  <text x="205" y="252" text-anchor="middle" font-size="14" fill="#fff" font-weight="bold">农业专家</text>
+  <text x="205" y="270" text-anchor="middle" font-size="9" fill="#d6eaf8">湿度·温度·灌溉 Agriculture</text>
+
+  <rect x="385" y="228" width="150" height="60" rx="8" fill="#2980b9"/>
+  <text x="460" y="252" text-anchor="middle" font-size="14" fill="#fff" font-weight="bold">物理专家</text>
+  <text x="460" y="270" text-anchor="middle" font-size="9" fill="#d6eaf8">力学·电学 Physics</text>
+
+  <rect x="640" y="228" width="150" height="60" rx="8" fill="#2980b9"/>
+  <text x="715" y="252" text-anchor="middle" font-size="14" fill="#fff" font-weight="bold">目录专家</text>
+  <text x="715" y="270" text-anchor="middle" font-size="9" fill="#d6eaf8">导航·意图 Catalog</text>
+
+  <!-- 第三层 -->
+  <rect x="60" y="380" width="124" height="56" rx="8" fill="#27ae60"/>
+  <text x="122" y="403" text-anchor="middle" font-size="13" fill="#fff" font-weight="bold">湿度节点</text>
+  <text x="122" y="421" text-anchor="middle" font-size="10" fill="#d5f5e3">Humidity · 规则×3</text>
+
+  <rect x="218" y="380" width="124" height="56" rx="8" fill="#27ae60"/>
+  <text x="280" y="403" text-anchor="middle" font-size="13" fill="#fff" font-weight="bold">温度节点</text>
+  <text x="280" y="421" text-anchor="middle" font-size="10" fill="#d5f5e3">Temperature · 规则×2</text>
+
+  <rect x="392" y="380" width="136" height="56" rx="8" fill="#27ae60"/>
+  <text x="460" y="403" text-anchor="middle" font-size="13" fill="#fff" font-weight="bold">力学求解</text>
+  <text x="460" y="421" text-anchor="middle" font-size="10" fill="#d5f5e3">F=ma 规则包</text>
+
+  <!-- 归属边 -->
+  <line x1="425" y1="136" x2="230" y2="228" stroke="#333" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="460" y1="136" x2="460" y2="228" stroke="#333" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="495" y1="136" x2="690" y2="228" stroke="#333" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="180" y1="288" x2="130" y2="380" stroke="#333" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="230" y1="288" x2="275" y2="380" stroke="#333" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="460" y1="288" x2="460" y2="380" stroke="#333" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- 跨枝调用 -->
+  <path d="M 280 436 C 280 500, 420 500, 445 440" fill="none" stroke="#c0392b" stroke-width="2" stroke-dasharray="7,5" marker-end="url(#arrowR)"/>
+  <text x="352" y="520" text-anchor="middle" font-size="12" fill="#c0392b">跨枝调用：按名 call，不经父节点</text>
+  <text x="352" y="537" text-anchor="middle" font-size="10" fill="#e0a0a0">cross-branch invocation by name — bypasses the parent</text>
+
+  <!-- 捷径 -->
+  <path d="M 400 84 C 175 60, 30 190, 105 378" fill="none" stroke="#8e44ad" stroke-width="2" stroke-dasharray="3,5" marker-end="url(#arrowP)"/>
+  <text x="48" y="185" font-size="12" fill="#8e44ad">捷径路由规则：</text>
+  <text x="48" y="202" font-size="12" fill="#8e44ad">学会后跳过根</text>
+  <text x="48" y="219" font-size="9" fill="#b07cc6">shortcut rule: bypass the root once learned</text>
+
+  <!-- 图例 -->
+  <rect x="580" y="455" width="320" height="120" rx="6" fill="#fff" stroke="#ccc"/>
+  <text x="595" y="478" font-size="13" font-weight="bold" fill="#333">图例 Legend</text>
+  <line x1="595" y1="497" x2="640" y2="497" stroke="#333" stroke-width="2"/>
+  <text x="650" y="501" font-size="11" fill="#333">归属边（树）：所有权唯一 ownership edge</text>
+  <line x1="595" y1="522" x2="640" y2="522" stroke="#c0392b" stroke-width="2" stroke-dasharray="7,5"/>
+  <text x="650" y="526" font-size="11" fill="#333">跨枝调用（图）：使用权 universal invocation</text>
+  <line x1="595" y1="547" x2="640" y2="547" stroke="#8e44ad" stroke-width="2" stroke-dasharray="3,5"/>
+  <text x="650" y="551" font-size="11" fill="#333">捷径：路由学习结晶的登记规则 learned shortcut</text>
+
+  <!-- 底部判词 -->
+  <text x="330" y="600" text-anchor="middle" font-size="13" fill="#555">所有权唯一，使用权 universal —— 树给你地址，图给你表达力</text>
+  <text x="330" y="618" text-anchor="middle" font-size="10" fill="#999">ownership is unique; usage is universal — the tree gives addressing, the graph gives expressive power</text>
+</svg>

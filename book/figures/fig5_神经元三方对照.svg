@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 620" font-family="Microsoft YaHei, PingFang SC, sans-serif">
+  <rect width="920" height="620" fill="#fafaf8"/>
+  <text x="460" y="32" text-anchor="middle" font-size="20" font-weight="bold" fill="#222">同一把尺子：真实神经元 · 人工"神经元" · 规则节点</text>
+  <text x="460" y="52" text-anchor="middle" font-size="13" fill="#777">One Ruler: Real Neuron vs. ANN "Neuron" vs. Rule Node</text>
+
+  <!-- 表头 -->
+  <rect x="30" y="72" width="150" height="56" fill="#2c3e50"/>
+  <text x="105" y="97" text-anchor="middle" font-size="13" fill="#fff" font-weight="bold">性质</text>
+  <text x="105" y="115" text-anchor="middle" font-size="10" fill="#bdc3c7">Property</text>
+  <rect x="180" y="72" width="240" height="56" fill="#27ae60"/>
+  <text x="300" y="97" text-anchor="middle" font-size="13" fill="#fff" font-weight="bold">真实神经元</text>
+  <text x="300" y="115" text-anchor="middle" font-size="10" fill="#d5f5e3">Real neuron</text>
+  <rect x="420" y="72" width="240" height="56" fill="#7f8c8d"/>
+  <text x="540" y="97" text-anchor="middle" font-size="13" fill="#fff" font-weight="bold">深度学习"神经元"</text>
+  <text x="540" y="115" text-anchor="middle" font-size="10" fill="#ecf0f1">ANN "neuron"</text>
+  <rect x="660" y="72" width="230" height="56" fill="#2980b9"/>
+  <text x="775" y="97" text-anchor="middle" font-size="13" fill="#fff" font-weight="bold">规则节点</text>
+  <text x="775" y="115" text-anchor="middle" font-size="10" fill="#d6eaf8">Rule node</text>
+
+  <!-- 行模板：y 从 128 起，每行高 78 -->
+  <!-- 行1 独立性 -->
+  <rect x="30" y="128" width="150" height="78" fill="#ecf0f1"/>
+  <text x="105" y="160" text-anchor="middle" font-size="13" fill="#222" font-weight="bold">独立性</text>
+  <text x="105" y="180" text-anchor="middle" font-size="10" fill="#888">Independence</text>
+  <rect x="180" y="128" width="240" height="78" fill="#fff" stroke="#e0e0e0"/>
+  <text x="300" y="158" text-anchor="middle" font-size="11" fill="#222">独立细胞：自带代谢、</text>
+  <text x="300" y="176" text-anchor="middle" font-size="11" fill="#222">记忆、决策</text>
+  <text x="300" y="194" text-anchor="middle" font-size="9" fill="#888">a cell with own metabolism &amp; memory</text>
+  <rect x="420" y="128" width="240" height="78" fill="#fff" stroke="#e0e0e0"/>
+  <text x="540" y="158" text-anchor="middle" font-size="11" fill="#c0392b">✗ 只是矩阵里的乘加点位</text>
+  <text x="540" y="176" text-anchor="middle" font-size="11" fill="#c0392b">无任何独立性</text>
+  <text x="540" y="194" text-anchor="middle" font-size="9" fill="#888">a multiply-add slot in a matrix</text>
+  <rect x="660" y="128" width="230" height="78" fill="#eaf4fc" stroke="#e0e0e0"/>
+  <text x="775" y="158" text-anchor="middle" font-size="11" fill="#27ae60">✓ 独立 ALU / RAM / FLASH</text>
+  <text x="775" y="176" text-anchor="middle" font-size="11" fill="#222">真实独立</text>
+  <text x="775" y="194" text-anchor="middle" font-size="9" fill="#888">own compute, memory, storage</text>
+
+  <!-- 行2 上游 -->
+  <rect x="30" y="206" width="150" height="78" fill="#ecf0f1"/>
+  <text x="105" y="238" text-anchor="middle" font-size="13" fill="#222" font-weight="bold">上游</text>
+  <text x="105" y="258" text-anchor="middle" font-size="10" fill="#888">Upstream</text>
+  <rect x="180" y="206" width="240" height="78" fill="#fff" stroke="#e0e0e0"/>
+  <text x="300" y="236" text-anchor="middle" font-size="11" fill="#222">树突接收，数千输入</text>
+  <text x="300" y="254" text-anchor="middle" font-size="11" fill="#222">有选择地加权</text>
+  <text x="300" y="272" text-anchor="middle" font-size="9" fill="#888">selective weighted dendrite inputs</text>
+  <rect x="420" y="206" width="240" height="78" fill="#fff" stroke="#e0e0e0"/>
+  <text x="540" y="245" text-anchor="middle" font-size="11" fill="#c0392b">✗ 全连接，一视同仁</text>
+  <text x="540" y="263" text-anchor="middle" font-size="9" fill="#888">fully connected, undifferentiated</text>
+  <rect x="660" y="206" width="230" height="78" fill="#eaf4fc" stroke="#e0e0e0"/>
+  <text x="775" y="245" text-anchor="middle" font-size="11" fill="#27ae60">✓ 点间链路，上游明确</text>
+  <text x="775" y="263" text-anchor="middle" font-size="9" fill="#888">explicit point-to-point upstream</text>
+
+  <!-- 行3 下游 -->
+  <rect x="30" y="284" width="150" height="78" fill="#ecf0f1"/>
+  <text x="105" y="316" text-anchor="middle" font-size="13" fill="#222" font-weight="bold">下游</text>
+  <text x="105" y="336" text-anchor="middle" font-size="10" fill="#888">Downstream</text>
+  <rect x="180" y="284" width="240" height="78" fill="#fff" stroke="#e0e0e0"/>
+  <text x="300" y="314" text-anchor="middle" font-size="11" fill="#222">轴突定向传递给</text>
+  <text x="300" y="332" text-anchor="middle" font-size="11" fill="#222">特定目标</text>
+  <text x="300" y="350" text-anchor="middle" font-size="9" fill="#888">targeted axon delivery</text>
+  <rect x="420" y="284" width="240" height="78" fill="#fff" stroke="#e0e0e0"/>
+  <text x="540" y="323" text-anchor="middle" font-size="11" fill="#c0392b">✗ 广播给下一层全部</text>
+  <text x="540" y="341" text-anchor="middle" font-size="9" fill="#888">broadcast to the entire next layer</text>
+  <rect x="660" y="284" width="230" height="78" fill="#eaf4fc" stroke="#e0e0e0"/>
+  <text x="775" y="323" text-anchor="middle" font-size="11" fill="#27ae60">✓ 定点传递给下一节点</text>
+  <text x="775" y="341" text-anchor="middle" font-size="9" fill="#888">delivered to specific next node</text>
+
+  <!-- 行4 子节体系 -->
+  <rect x="30" y="362" width="150" height="78" fill="#ecf0f1"/>
+  <text x="105" y="394" text-anchor="middle" font-size="13" fill="#222" font-weight="bold">子节体系</text>
+  <text x="105" y="414" text-anchor="middle" font-size="10" fill="#888">Inner subsystem</text>
+  <rect x="180" y="362" width="240" height="78" fill="#fff" stroke="#e0e0e0"/>
+  <text x="300" y="392" text-anchor="middle" font-size="11" fill="#222">内部本身是复杂系统</text>
+  <text x="300" y="410" text-anchor="middle" font-size="11" fill="#222">（树突计算、离子通道）</text>
+  <text x="300" y="428" text-anchor="middle" font-size="9" fill="#888">a complex system inside</text>
+  <rect x="420" y="362" width="240" height="78" fill="#fff" stroke="#e0e0e0"/>
+  <text x="540" y="401" text-anchor="middle" font-size="11" fill="#c0392b">✗ 无任何内部结构</text>
+  <text x="540" y="419" text-anchor="middle" font-size="9" fill="#888">no internal structure at all</text>
+  <rect x="660" y="362" width="230" height="78" fill="#eaf4fc" stroke="#e0e0e0"/>
+  <text x="775" y="392" text-anchor="middle" font-size="11" fill="#27ae60">✓ modbus 下层设备</text>
+  <text x="775" y="410" text-anchor="middle" font-size="11" fill="#222">就是它的子节体系</text>
+  <text x="775" y="428" text-anchor="middle" font-size="9" fill="#888">downstream MCUs as subsystems</text>
+
+  <!-- 行5 记忆归属 -->
+  <rect x="30" y="440" width="150" height="78" fill="#ecf0f1"/>
+  <text x="105" y="472" text-anchor="middle" font-size="13" fill="#222" font-weight="bold">记忆归属</text>
+  <text x="105" y="492" text-anchor="middle" font-size="10" fill="#888">Memory location</text>
+  <rect x="180" y="440" width="240" height="78" fill="#fff" stroke="#e0e0e0"/>
+  <text x="300" y="479" text-anchor="middle" font-size="11" fill="#222">记忆在突触局部</text>
+  <text x="300" y="497" text-anchor="middle" font-size="9" fill="#888">memory local to synapses</text>
+  <rect x="420" y="440" width="240" height="78" fill="#fff" stroke="#e0e0e0"/>
+  <text x="540" y="479" text-anchor="middle" font-size="11" fill="#c0392b">✗ 全局共享权重</text>
+  <text x="540" y="497" text-anchor="middle" font-size="9" fill="#888">globally shared weights</text>
+  <rect x="660" y="440" width="230" height="78" fill="#eaf4fc" stroke="#e0e0e0"/>
+  <text x="775" y="479" text-anchor="middle" font-size="11" fill="#27ae60">✓ 记忆在节点本地存储</text>
+  <text x="775" y="497" text-anchor="middle" font-size="9" fill="#888">memory in local node storage</text>
+
+  <!-- 判词 -->
+  <rect x="30" y="540" width="860" height="60" rx="8" fill="#2c3e50"/>
+  <text x="460" y="565" text-anchor="middle" font-size="14" fill="#fff">判词：ANN 借神经之形，规则节点得神经之实</text>
+  <text x="460" y="586" text-anchor="middle" font-size="11" fill="#bdc3c7">Verdict: ANN borrows the shape of the neuron; the rule node inherits its substance.</text>
+</svg>

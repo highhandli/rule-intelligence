@@ -97,17 +97,19 @@ implementations/     Two independent minimal rule-intelligence cores
   四态应答、案件卡、结晶闸、归纳机、影子库、证伪分级：机器猜，人判，
   判词落盘成为下一轮原料。
 - **Written in 19 days, rooted in nineteen years / 19 天写成，根在十九年** —
-  the ideas trace back to the author's papers of 2007–2008, through the
+  the ideas trace back to the author's three papers of 2007–2009, through the
   `pattern` lineage of 2017, to a full month of offline-intelligence
   engineering in August 2026. The manuscript itself — and both
   reconstructions — was then produced in 14 days of hospitalization plus 5
   days after discharge, by one human author working with AI agents under a
   strict division of labor documented in the book itself. The 19 days are
-  the visible tip; the lineage is the mass underneath.
-  思想可追溯至作者 2007–2008 年的论文，经 2017 年的 pattern 一脉，
+  the visible tip; the lineage is the mass underneath (the preface keeps the
+  full count).
+  思想可追溯至作者 2007–2009 年的三篇论文，经 2017 年的 pattern 一脉，
   到 2026 年 8 月整整一个月的离线智能工程。书稿本身与两套重建
   产出自住院 14 天加出院 5 天，由一位作者与 AI 代理在书内记载的
-  严格分工下完成。19 天是露出水面的部分，血统是水下的体量。
+  严格分工下完成。19 天是露出水面的部分，血统是水下的体量
+  （完整年代账见序言）。
 
 ## License / 许可证
 

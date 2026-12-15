@@ -144,13 +144,15 @@ the owner's stead.
 
 In the engineering tree this chain is not one monolithic repository but a set
 of interlocking edges. The phone project is the Android application; the
-gateway firmware project is the microcontroller gateway proper; the wireless
+gateway firmware project is the MCU gateway proper; the wireless
 validation branch connects the gateway to the downstream simulator over a TCP
 device channel; the simulator project plays the downstream device fleet; the
 test project contains the automated tests and their evidence; the design
 document library carries the rule-engine and product design documents. The fact
 that the system is split this way is already part of the lesson: offline
 intelligence is not one program. It is a system with explicit borders.
+
+![Offline-chain data flow: from one utterance to one physical act](../figures/fig11_offline_chain_dataflow.svg)
 
 The phone's border is the clearest. The application embeds an open-source
 streaming speech-recognition engine with a bilingual Chinese-English model,
@@ -223,7 +225,7 @@ vocabulary habit of the project. The repositories often call it “TCP Modbus,�
 but it is not standard Modbus RTU/TCP: it has neither the standard function
 code semantics nor the register transaction model. It is a custom framed
 binary protocol implemented jointly by gateway and simulator. In the Wi-Fi
-validation branch, the gateway microcontroller listens for this binary channel on port
+validation branch, the gateway MCU listens for this binary channel on port
 `9002`; the downstream simulator connects as a TCP client to `192.168.4.1:9002`. If no TCP
 client is present, the gateway falls back to sending the same frame format
 over wired UART. The engineering notes preserve a wired UART/Modbus path, but
@@ -297,6 +299,72 @@ They do not prove that complete Stage 4 semantic competence already exists.
 The honesty of the test reports is precisely that they score “did not
 mis-act” and “understood” in separate columns.
 
+The depth of the testing campaign itself must also be archived honestly. The
+design documents lay out stages all the way to Stage 6: Stage 3 covers basic
+semantics, state stability and the feedback loop; Stage 4 covers large-scale
+knowledge absorption and fast response; Stage 5 covers scenario learning,
+candidate-rule generation and the release gate; Stage 6 covers exception
+containment and recovery regression, refined down to a four-layer definition
+of success — protocol success is not business legality, and business legality
+is not execution success. But “designed on paper” and “measured with evidence”
+must be kept in separate accounts: the campaigns with structured execution
+evidence end at Stage 4 — the Stage 3 semantic tests, the learning-capability
+suite, the PC-side case regressions and the PT ablation control, plus the
+Stage 4 baseline of 83. Stage 5 and Stage 6 remain design documents awaiting
+their first execution. This book does not write “done”; it writes only “how
+far the measurement reached.”
+
+### 11.10.4 The smallest form of learning on this chain
+
+The learning loop of Chapter 9 has a pocket-sized version on this chain. It
+is not a metaphor but a page of a test report dated August 25, 2026. The
+design documents scheduled five capability classes with twenty-three items —
+seven for synonym unification, four for sentence segmentation, four for fuzzy
+matching, four for the feedback loop, four for candidate generation. Twenty
+were executed, and all twenty passed:
+
+- “turn on the light” phrased three different ways converged to the same
+  `intent`, and the pronoun form “turn it off” did not stray onto other
+  devices;
+- “turn on the light first, wait 5 minutes, then turn on the fan” split into
+  three ordered subclauses without losing the wait;
+- vague utterances like “a bit hot” or “a bit stuffy” did not execute — they
+  produced candidates and stopped at `pending_confirmation`;
+- a misrecognition feedback record persisted with full fields — `input`,
+  `expected`, `actual`, `reason`, `timestamp` — exportable and replayable
+  through `session/export`;
+- “a bit cold at night” generated a candidate rule that does not take effect
+  without confirmation.
+
+One honest line must be added against the design checklist: of the four
+designed feedback-loop items, only the first was executed. The exact present
+boundary of “learning” on this chain is therefore this — correction samples
+can be persisted, exported and replayed, while the full repertoire of
+repeated feedback correcting a plan turn after turn within one conversation
+still awaits full measurement. The design documents schedule eight feedback
+types: “not zone one, zone two” (correcting the candidate target), “100
+square, not 100 cubic” (a slot-level fix that must not redo the whole chain),
+“don't close the pump, only the fill light” (action-level precision),
+“change it to evening execution” (rebinding the condition), plus cancel,
+reordering, negative-candidate and duration-correction forms. Every type
+carries the same discipline: `raw_input → candidate_list → feedback →
+final_decision` must be replayable end to end, and no execution without a
+feedback record may claim validity. Keeping design and measurement in
+separate accounts is itself this system's most accountable form of learning.
+
+![The repeated-feedback loop: how one correction becomes one revision](../figures/fig11_feedback_loop.svg)
+
+The other half of the learning evidence hides inside a “regression.” The
+PC-side case runner first produced a 135/135 pure-matching baseline; after
+the safety-policy convergence the score fell to 72/100 — not because the
+system grew duller, but because “semantically recognizable” and “the test
+harness's hard requirements on subclause counts” were scored in separate
+columns, and the remaining failures were honestly reclassified as controller
+and state-recovery problems rather than being ground down further at the
+pattern layer. Knowing where to stop is the first lesson this chain inherited
+from Chapter 9: the machine guesses, the human judges; the verdict, once
+persisted, becomes raw material for the next round.
+
 The chain therefore demonstrates not an obedient box, but a division of
 responsibility. The on-device recognizer is responsible for sound. HTTPS and the token are
 responsible for the entrance. Pattern is responsible for candidates. The
@@ -304,7 +372,14 @@ safety state machine is responsible for permission. The binary frame is
 responsible for one write on the wire. ACK, report, and poll are responsible
 for the physical echo. Automated tests are responsible for memory regression.
 Every layer may fail, but no layer may sign the next layer's exemption
-certificate. That is what offline intelligence looks like in the field: not a
+certificate. This is §11.3's claim — audit is not a feature but a form of
+existence — cashed out in the physical world: every step on this chain is a
+nameable discrete event, the `request_id`, the matched rule, the four-state
+verdict, the frame bytes, the read-back value. The log is not extra work; it
+is a free byproduct, and replay equals recompute. A black box cannot offer
+this chain of names — not because it refuses, but because its mathematical
+structure has nowhere to put them. That is what offline intelligence looks
+like in the field: not a
 demo that “also works without the network,” but a system that, in the absence
 of an external referee, still preserves a chain of names that can be
 questioned.

@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 620" font-family="Microsoft YaHei, PingFang SC, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2c3e50"/>
+    </marker>
+    <marker id="arrB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2980b9"/>
+    </marker>
+    <marker id="arrR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#c0392b"/>
+    </marker>
+  </defs>
+  <rect width="920" height="620" fill="#fafaf8"/>
+  <text x="460" y="32" text-anchor="middle" font-size="20" font-weight="bold" fill="#222">反复反馈闭环：一次纠正如何长成一次修订</text>
+  <text x="460" y="52" text-anchor="middle" font-size="13" fill="#777">The repeated-feedback loop: how one correction becomes one revision</text>
+
+  <!-- 主循环节点 -->
+  <!-- 1 用户输入 -->
+  <rect x="60" y="110" width="180" height="74" rx="8" fill="#2c3e50"/>
+  <text x="150" y="137" text-anchor="middle" font-size="14" fill="#fff">① 用户输入</text>
+  <text x="150" y="156" text-anchor="middle" font-size="10" fill="#bdc3c7">"打开灯"</text>
+  <text x="150" y="172" text-anchor="middle" font-size="9" fill="#95a5a6">utterance</text>
+
+  <!-- 2 候选/计划 -->
+  <rect x="370" y="110" width="180" height="74" rx="8" fill="#2980b9"/>
+  <text x="460" y="135" text-anchor="middle" font-size="14" fill="#fff">② 候选与计划</text>
+  <text x="460" y="153" text-anchor="middle" font-size="10" fill="#d6eaf8">误识别为 turn_on_fan</text>
+  <text x="460" y="169" text-anchor="middle" font-size="9" fill="#a9cce3">candidate plan (misrecognized)</text>
+
+  <!-- 3 用户反馈 -->
+  <rect x="680" y="110" width="180" height="74" rx="8" fill="#c0392b"/>
+  <text x="770" y="135" text-anchor="middle" font-size="14" fill="#fff">③ 用户纠正</text>
+  <text x="770" y="153" text-anchor="middle" font-size="10" fill="#f5b7b1">expected=light, actual=fan</text>
+  <text x="770" y="169" text-anchor="middle" font-size="9" fill="#e6b0aa">feedback — correction, not complaint</text>
+
+  <line x1="240" y1="147" x2="365" y2="147" stroke="#2c3e50" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="550" y1="147" x2="675" y2="147" stroke="#c0392b" stroke-width="2" marker-end="url(#arrR)"/>
+  <text x="612" y="136" text-anchor="middle" font-size="10" fill="#c0392b">"不是灯，开错了"</text>
+
+  <!-- 4 落盘 -->
+  <rect x="680" y="250" width="180" height="84" rx="8" fill="#8e44ad"/>
+  <text x="770" y="275" text-anchor="middle" font-size="14" fill="#fff">④ 反馈落盘</text>
+  <text x="770" y="293" text-anchor="middle" font-size="9" fill="#e8daef">input/expected/actual/reason/timestamp</text>
+  <text x="770" y="308" text-anchor="middle" font-size="9" fill="#e8daef">feedback_recorded=true · decision=replan</text>
+  <text x="770" y="324" text-anchor="middle" font-size="9" fill="#d2b4de">evidence, not apology</text>
+
+  <!-- 5 重规划 -->
+  <rect x="370" y="250" width="180" height="84" rx="8" fill="#27ae60"/>
+  <text x="460" y="275" text-anchor="middle" font-size="14" fill="#fff">⑤ 重规划 new_plan</text>
+  <text x="460" y="293" text-anchor="middle" font-size="10" fill="#d5f5e3">修正设备/动作后重新生成计划</text>
+  <text x="460" y="308" text-anchor="middle" font-size="10" fill="#d5f5e3">replan with corrected slots</text>
+  <text x="460" y="324" text-anchor="middle" font-size="9" fill="#a9dfbf">仍须穿过安全门禁与确认</text>
+
+  <!-- 6 导出回放 -->
+  <rect x="60" y="250" width="180" height="84" rx="8" fill="#34495e"/>
+  <text x="150" y="275" text-anchor="middle" font-size="14" fill="#fff">⑥ 导出与回放</text>
+  <text x="150" y="293" text-anchor="middle" font-size="10" fill="#bdc3c7">session/export 全字段可查</text>
+  <text x="150" y="308" text-anchor="middle" font-size="10" fill="#bdc3c7">export · replay · revise</text>
+  <text x="150" y="324" text-anchor="middle" font-size="9" fill="#95a5a6">样本成为修正原料</text>
+
+  <line x1="770" y1="184" x2="770" y2="245" stroke="#8e44ad" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="680" y1="292" x2="555" y2="292" stroke="#27ae60" stroke-width="2" marker-end="url(#arrG)"/>
+  <line x1="370" y1="292" x2="245" y2="292" stroke="#2980b9" stroke-width="2" marker-end="url(#arrB)"/>
+  <line x1="150" y1="250" x2="150" y2="189" stroke="#2c3e50" stroke-width="2" stroke-dasharray="8,4" marker-end="url(#arr)"/>
+  <text x="162" y="222" font-size="10" fill="#2c3e50">下一轮更准</text>
+
+  <!-- 反复反馈链：设计在册的对话 repertoire -->
+  <text x="460" y="386" text-anchor="middle" font-size="15" font-weight="bold" fill="#2c3e50">同一对话里的反复反馈（设计在册的八类，R01 已实测闭环）</text>
+  <text x="460" y="404" text-anchor="middle" font-size="11" fill="#777">repeated feedback within one session — eight designed types, first loop executed and exported</text>
+
+  <!-- feedback chain boxes -->
+  <rect x="40" y="420" width="200" height="56" rx="6" fill="#fff" stroke="#c0392b"/>
+  <text x="140" y="441" text-anchor="middle" font-size="11" fill="#c0392b">"不是一区，是二区"</text>
+  <text x="140" y="459" text-anchor="middle" font-size="9" fill="#7f8c8d">修正候选对象 / corrects the target</text>
+
+  <rect x="268" y="420" width="200" height="56" rx="6" fill="#fff" stroke="#c0392b"/>
+  <text x="368" y="441" text-anchor="middle" font-size="11" fill="#c0392b">"100方，不是100立方"</text>
+  <text x="368" y="459" text-anchor="middle" font-size="9" fill="#7f8c8d">修正槽位，不重做整链 / slot-level fix</text>
+
+  <rect x="496" y="420" width="200" height="56" rx="6" fill="#fff" stroke="#c0392b"/>
+  <text x="596" y="441" text-anchor="middle" font-size="11" fill="#c0392b">"不关水泵，只关补光灯"</text>
+  <text x="596" y="459" text-anchor="middle" font-size="9" fill="#7f8c8d">精确到动作级 / action-level fix</text>
+
+  <rect x="724" y="420" width="160" height="56" rx="6" fill="#fff" stroke="#c0392b"/>
+  <text x="804" y="441" text-anchor="middle" font-size="11" fill="#c0392b">"改成晚上执行"</text>
+  <text x="804" y="459" text-anchor="middle" font-size="9" fill="#7f8c8d">重绑条件 / rebinds condition</text>
+
+  <line x1="240" y1="448" x2="263" y2="448" stroke="#c0392b" stroke-width="1.5" marker-end="url(#arrR)"/>
+  <line x1="468" y1="448" x2="491" y2="448" stroke="#c0392b" stroke-width="1.5" marker-end="url(#arrR)"/>
+  <line x1="696" y1="448" x2="719" y2="448" stroke="#c0392b" stroke-width="1.5" marker-end="url(#arrR)"/>
+
+  <text x="460" y="500" text-anchor="middle" font-size="12" fill="#2c3e50">每一次纠正都不清空对话：raw_input → candidate_list → feedback → final_decision 全程可回放</text>
+  <text x="460" y="520" text-anchor="middle" font-size="10" fill="#7f8c8d">each correction keeps the session alive — the whole chain stays replayable; without a feedback record no execution may claim validity</text>
+
+  <!-- 图例 -->
+  <rect x="60" y="538" width="800" height="64" rx="6" fill="#fff" stroke="#ccc"/>
+  <rect x="80" y="552" width="26" height="14" fill="#8e44ad"/>
+  <text x="114" y="563" font-size="11" fill="#333">实测闭环（2026-08-25，R01：反馈落盘 + replan + 可导出）executed loop</text>
+  <rect x="80" y="576" width="26" height="14" fill="#fff" stroke="#c0392b"/>
+  <text x="114" y="587" font-size="11" fill="#333">设计在册、尚未全量实测（TC-FEEDBACK-01~08）designed, not yet fully measured</text>
+  <text x="620" y="578" font-size="11" fill="#c0392b">机器猜，人判；判词落盘即成原料</text>
+</svg>

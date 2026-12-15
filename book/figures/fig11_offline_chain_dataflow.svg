@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 640" font-family="Microsoft YaHei, PingFang SC, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2c3e50"/>
+    </marker>
+    <marker id="arrB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2980b9"/>
+    </marker>
+    <marker id="arrG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#27ae60"/>
+    </marker>
+  </defs>
+  <rect width="920" height="640" fill="#fafaf8"/>
+  <text x="460" y="32" text-anchor="middle" font-size="20" font-weight="bold" fill="#222">离线智能链路数据流：一句话到一次物理动作</text>
+  <text x="460" y="52" text-anchor="middle" font-size="13" fill="#777">Offline-chain data flow: from one utterance to one physical act — no byte leaves the site</text>
+
+  <!-- 下行主链 -->
+  <!-- 1 手机端 -->
+  <rect x="40" y="90" width="170" height="90" rx="8" fill="#2c3e50"/>
+  <text x="125" y="115" text-anchor="middle" font-size="14" fill="#fff">手机 APP</text>
+  <text x="125" y="133" text-anchor="middle" font-size="10" fill="#bdc3c7">端侧语音识别 16kHz</text>
+  <text x="125" y="148" text-anchor="middle" font-size="10" fill="#bdc3c7">on-device ASR, audio never uploads</text>
+  <text x="125" y="166" text-anchor="middle" font-size="10" fill="#f0c419">对声音负责 / owns the sound</text>
+
+  <!-- 2 HTTPS 入口 -->
+  <rect x="260" y="90" width="150" height="90" rx="8" fill="#34495e"/>
+  <text x="335" y="115" text-anchor="middle" font-size="14" fill="#fff">HTTPS 入口</text>
+  <text x="335" y="133" text-anchor="middle" font-size="10" fill="#bdc3c7">TLS1.2 自签证书 + token</text>
+  <text x="335" y="148" text-anchor="middle" font-size="10" fill="#bdc3c7">ROLE_OPERATOR 鉴权</text>
+  <text x="335" y="166" text-anchor="middle" font-size="10" fill="#f0c419">对入口负责 / owns the gate</text>
+
+  <!-- 3 pattern 匹配 -->
+  <rect x="460" y="90" width="150" height="90" rx="8" fill="#2980b9"/>
+  <text x="535" y="115" text-anchor="middle" font-size="14" fill="#fff">pattern 匹配</text>
+  <text x="535" y="133" text-anchor="middle" font-size="10" fill="#d6eaf8">候选 + 分数 + 槽位</text>
+  <text x="535" y="148" text-anchor="middle" font-size="10" fill="#d6eaf8">answers "what it resembles"</text>
+  <text x="535" y="166" text-anchor="middle" font-size="10" fill="#f0c419">对候选负责 / owns candidates</text>
+
+  <!-- 4 安全状态机 -->
+  <rect x="660" y="90" width="170" height="90" rx="8" fill="#c0392b"/>
+  <text x="745" y="112" text-anchor="middle" font-size="14" fill="#fff">安全状态机</text>
+  <text x="745" y="130" text-anchor="middle" font-size="10" fill="#f5b7b1">execute / pending / rejected / advisory</text>
+  <text x="745" y="145" text-anchor="middle" font-size="10" fill="#f5b7b1">分数不是门禁输入 score≠permit</text>
+  <text x="745" y="163" text-anchor="middle" font-size="10" fill="#f0c419">对许可负责 / owns the permit</text>
+
+  <!-- arrows down row 1 -->
+  <line x1="210" y1="135" x2="255" y2="135" stroke="#2c3e50" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="232" y="126" text-anchor="middle" font-size="9" fill="#2c3e50">text/JSON</text>
+  <line x1="410" y1="135" x2="455" y2="135" stroke="#2c3e50" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="432" y="126" text-anchor="middle" font-size="9" fill="#2c3e50">voice/text</text>
+  <line x1="610" y1="135" x2="655" y2="135" stroke="#2c3e50" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="632" y="126" text-anchor="middle" font-size="9" fill="#2c3e50">rank</text>
+
+  <!-- 5 帧协议 + 设备 -->
+  <rect x="660" y="240" width="170" height="90" rx="8" fill="#27ae60"/>
+  <text x="745" y="265" text-anchor="middle" font-size="14" fill="#fff">末端设备群</text>
+  <text x="745" y="283" text-anchor="middle" font-size="10" fill="#d5f5e3">fan / pump / light / valve / env</text>
+  <text x="745" y="298" text-anchor="middle" font-size="10" fill="#d5f5e3">自定义二进制帧 custom_uart_v1</text>
+  <text x="745" y="316" text-anchor="middle" font-size="10" fill="#f0c419">对一次写入负责 / owns the write</text>
+
+  <!-- gate to device -->
+  <line x1="745" y1="180" x2="745" y2="235" stroke="#2c3e50" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="762" y="210" font-size="11" fill="#2c3e50">仅 execute 放行</text>
+  <text x="762" y="224" font-size="9" fill="#7f8c8d">only "execute" passes · TCP:9002 / UART fallback</text>
+
+  <!-- 上行回声 -->
+  <line x1="660" y1="300" x2="130" y2="300" stroke="#2980b9" stroke-width="2" stroke-dasharray="8,4" marker-end="url(#arrB)"/>
+  <text x="400" y="288" text-anchor="middle" font-size="12" fill="#2980b9">三段回声：ACK（帧被接受）→ report/poll（寄存状态已变）→ APP 读回（人看见）</text>
+  <text x="400" y="318" text-anchor="middle" font-size="10" fill="#7f8c8d">three echoes: ACK proves acceptance · report/poll proves state change · app read brings it to the screen</text>
+
+  <!-- 自动化测试泳道 -->
+  <rect x="40" y="380" width="170" height="80" rx="8" fill="#8e44ad"/>
+  <text x="125" y="405" text-anchor="middle" font-size="14" fill="#fff">自动化测试</text>
+  <text x="125" y="423" text-anchor="middle" font-size="10" fill="#e8daef">simulate=true 日夜空转</text>
+  <text x="125" y="438" text-anchor="middle" font-size="10" fill="#e8daef">harness stands the night shift</text>
+  <text x="125" y="455" text-anchor="middle" font-size="10" fill="#f0c419">对记忆退化负责 / owns regression</text>
+
+  <line x1="210" y1="420" x2="320" y2="420" stroke="#8e44ad" stroke-width="2" stroke-dasharray="6,3" marker-end="url(#arr)"/>
+  <text x="268" y="410" text-anchor="middle" font-size="10" fill="#8e44ad">同一 HTTPS 入口，不绕过真实链路</text>
+  <line x1="330" y1="420" x2="330" y2="185" stroke="#8e44ad" stroke-width="1.5" stroke-dasharray="6,3"/>
+
+  <!-- 审计底座：回应 11.3 -->
+  <rect x="60" y="500" width="800" height="54" rx="6" fill="#fff" stroke="#c0392b" stroke-width="1.5"/>
+  <text x="460" y="522" text-anchor="middle" font-size="13" fill="#c0392b" font-weight="bold">审计底座（回应 §11.3）：每一层留下的都是可点名的事件——request_id、命中规则、四态判决、帧字节、回读值</text>
+  <text x="460" y="542" text-anchor="middle" font-size="11" fill="#7f8c8d">audit substrate: every layer emits nameable discrete events — log is a free byproduct of discrete computation, replay equals recompute</text>
+
+  <!-- 边界声明 -->
+  <rect x="60" y="566" width="800" height="50" rx="6" fill="#fdf6e3" stroke="#b89b5e"/>
+  <text x="460" y="588" text-anchor="middle" font-size="12" fill="#7d6608">全链路没有一个字节离开现场：声波在手机内终结，判断在 MCU 内终结，证据在本地落盘</text>
+  <text x="460" y="606" text-anchor="middle" font-size="10" fill="#7d6608">no byte leaves the site — sound ends inside the phone, judgment inside the MCU, evidence on local disk</text>
+</svg>

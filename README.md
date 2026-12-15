@@ -18,10 +18,11 @@ auditable, offline-capable rule intelligence.
 
 ```
 book/
-  en/                English edition (translation; 18 chapters present,
-                     front matter/glossary/appendix not yet translated)
+  en/                English edition (translation): preface, 18 chapters,
+                     chapter-10 appendix, glossary and experiment appendix,
+                     in English file names (ch01-…md … appendix-…md)
   zh/                Chinese edition — the authoritative original (权威原版),
-                     carried as the companion attachment of record
+                     in Chinese file names as written
   figures/           Chapter figures (SVG)
 implementations/     Two independent minimal rule-intelligence cores
   copilot_r7/          Implementation I, rebuilt from the book text alone

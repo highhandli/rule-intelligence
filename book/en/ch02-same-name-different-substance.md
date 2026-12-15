@@ -8,7 +8,7 @@ The interface has four outcomes. `answered` delivers a conclusion and its basis;
 
 **Field check | Physics, archived evidence.** Eighteen years earlier, *Latest Explorations in Artificial Intelligence* set a success criterion: given acceleration 10m/s² and mass 2kg, find the resultant force. Its sixteen hand-worked steps included intake, authorization, a fast match reporting no result, parsing, classification, relation lookup, and substitution of values and units. On November 24, 2026, the Windows record for `relation_solver.py` in work order §8.9 shows **20 N** with a derivation and binding positions; changing the values produced **6 N**. Given only mass 2kg, the system asked only for acceleration; supplying `3 m/s²` on the next turn produced **6 N**. It declined the probe containing both velocity and acceleration; an unrelated request passed to another handler. Refusal was this implementation’s policy on the distractor, not a law that extra information invalidates mechanics. The sixteen steps were a design, not a measured runtime trace; this is an archive, not a new experiment.
 
-![Validation of the four response states](figures/fig2_回答四态.svg)
+![Validation of the four response states](../figures/fig2_回答四态.svg)
 
 ## 2.2 Where errors are stopped
 

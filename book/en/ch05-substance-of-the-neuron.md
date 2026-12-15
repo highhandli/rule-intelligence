@@ -20,7 +20,7 @@ Changing the object is no reason to change the criteria. If resources are logica
 
 **Field check | A rule node.** The node shares no writable state with its neighbours, owns local rules and a matcher, sends delegated requests and receives attributable returns, and has distinct input, matching and execution roles. The author finds a structural correspondence on all four axes. Local state on a shared host is not metabolic independence; an auditable return is not a synapse. The diagram compares organization, not ancestry.
 
-![Three kinds of unit compared](figures/fig5_神经元三方对照.svg)
+![Three kinds of unit compared](../figures/fig5_神经元三方对照.svg)
 
 ## 5.4 A common structure need not mean a common skill
 

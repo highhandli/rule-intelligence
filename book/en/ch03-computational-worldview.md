@@ -12,7 +12,7 @@ Counting iterations misses the essential distinction. Numerical computation pass
 
 **Field check | A held-out control case.** “Turn on the fan when it is hot” and “turn on the fan above 30 degrees” can agree on three training examples and disagree on a fourth, unseen one. If the fourth helped generate the candidates, it cannot adjudicate between them independently. This is the rationale for holding out a case, not a reported accuracy.
 
-![Where the iteration takes place](figures/fig3_双路线对照.svg)
+![Where the iteration takes place](../figures/fig3_双路线对照.svg)
 
 ## 3.3 Let the result re-enter
 

@@ -50,7 +50,7 @@ As an index the tree answers “where shall I look next?” As a learning struct
 
 Ownership must be unique if indexing, lineage and amendment are to have an address. Calls need not follow descent: they express whose help the current work requires and may travel down, across or up. The tree gives knowledge a home; the graph lets it work beyond the household. Permission for a graph to contain a cycle is not permission for an execution to circle forever. Each expansion remains subject to traversal accounting and termination conditions.
 
-![Ownership edges and call edges](figures/fig6_委派树.svg)
+![Ownership edges and call edges](../figures/fig6_委派树.svg)
 
 **Field check | From an old script to compositional coverage.** The chapter records that in 2017 the Pattern rules `xml1` and `xml2` in `file.pt` could call each other: evidence of a call cycle, not of two parents in the ownership tree. Two other measures help: 26 letters allow sentences of unbounded length; a handful of chess rules generate an astronomical game tree. Neither makes every arrangement meaningful. Formula 1’s slots preserve dimensions of variation. Only where dimensions are independent and interfaces compatible may coverage multiply as a Cartesian product. “A hundred thousand rules doing the work of ten trillion” is conditional on sufficient generality, not a measured equivalence. Formula 5 should therefore favour primitives reusable across compositions rather than count additions alone.
 

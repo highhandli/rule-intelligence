@@ -121,7 +121,7 @@ Later that same day, the structure grew one more level. A metaphor says it all: 
 
 A third member thereby joins the learning family's genealogy. What the book has covered so far is "extractive" — rules extracted from phrasings and documents. The skill domain adds "trial-based": enumerate candidate solutions, try them one by one, crystallize whichever agrees with the factual outcome — not deriving rules from answers but screening rules by experiment, closer to how human engineers actually learn. Trial's byproducts are not wasted either: every sub-skill that passed verification enters the base (the goal may have failed, the parts are real); routes tried and failed are recorded as negative knowledge with their failing preconditions annotated, so the pit is not stepped in twice — an immune system stores not only the antibodies that can kill the virus but also the memory that "this move does not work on this kind of virus."
 
-![The execution decomposition tree: decomposition, precondition guards, and failure recursion](figures/fig10_执行分解树.svg)
+![The execution decomposition tree: decomposition, precondition guards, and failure recursion](../figures/fig10_执行分解树.svg)
 
 [Evidence label: this section is a design deduction finalized in the 2026-11-27 discussion, with no running instance yet; the "multi-command decomposition of software installation" has a corresponding embryonic form in the MCU-version project, to be verified against it after hospital discharge.]
 
@@ -203,7 +203,7 @@ This is the concrete form of "statistics for the proposal layer, rules for the c
 
 ## 9.6 Closing the Loop: A Complete Evolutionary Picture
 
-![The learning loop, complete: exhaust becomes material, failure becomes an organ](figures/fig9_学习闭环总图.svg)
+![The learning loop, complete: exhaust becomes material, failure becomes an organ](../figures/fig9_学习闭环总图.svg)
 
 Now the whole chain can be drawn — the book's master diagram:
 

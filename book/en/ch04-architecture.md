@@ -32,7 +32,7 @@ Standardize the envelope, not every payload: **result, status, evidence, reason 
 
 **Field check | Controlled execution.** `double_count` matches `double:${request};`, delegates with `call local count_marks request`, then doubles the returned count with `mul result child_result 2`. The pure-script host provides scope isolation; the `.pt` extension does not. Ordinary rule data has no such execution permission. Formula 5 admits only products satisfying the controlled contract. Unlike copying one map function a hundred times, warehouse lookup and physics may require different specialists. Three returns out of five leave two missing; two returns saying “irrigate” and “do not irrigate” still need adjudication. These are different kinds of incompleteness.
 
-![The round trip of a call](figures/fig4_en_上下行时序.svg)
+![The round trip of a call](../figures/fig4_en_上下行时序.svg)
 
 ## 4.6 Deployment is not a second semantics
 

@@ -22,7 +22,7 @@ Bounded storage calls for rule blocks one can inventory. Without an operating sy
 
 Independent resources, distinct duties and point-to-point messages admit two different hardware readings. One builds differences into the circuits; the other keeps the cores alike and writes their duties into the contents they load. The latter moves the choice of role from manufacture to loading. It saves designing the same kind of core repeatedly, not the work of communication, storage or verification of the full chip.
 
-![Two hardware forms: a formation of boards and an array of on-chip cores](figures/fig7_硬件结构.svg)
+![Two hardware forms: a formation of boards and an array of on-chip cores](../figures/fig7_硬件结构.svg)
 
 **Field check | Two kinds of heterogeneity and a biological analogy.** In big.LITTLE the large and small cores already differ as circuits. If the second paper’s nodes became homogeneous cores on the same wafer, they could load routing, domain judgment or sensing duties separately. The difference would reside in rule packs in flash, not in the core layout. This is a paper test of heterogeneity by programming. Chapter 5 draws an analogy with cortical differentiation over hundreds of millions of years of evolution: related substrates can assume distinct duties. The analogy suggests a design question; it cannot supply a chip yield. Reusing one core design may lower verification and production costs. Whether it is cheapest must still be reckoned against a real process and workload.
 

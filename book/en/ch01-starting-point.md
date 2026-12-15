@@ -26,7 +26,7 @@ Now look beyond the text. A child rule can return more than “matched”: it ca
 
 **Field check | Reading the signs.** Put `C` back in the position of `A` or `B` and composition can proceed again. `|` means “or”. For `+`, look at the layer: Formulas 1 and 2 join text, Formula 3 connects child rules, and only in a script such as `add v1 v2` are numbers being added. Read Formula 3 as arithmetic and you lose track of who owes whom a result.
 
-![Field check: minimal grammar of the five formulas](figures/fig1_五公式.svg)
+![Field check: minimal grammar of the five formulas](../figures/fig1_五公式.svg)
 
 ## Working back from what survived
 

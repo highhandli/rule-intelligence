@@ -99,17 +99,23 @@ implementations/     Two independent minimal rule-intelligence cores
 - **Written in 19 days, rooted in nineteen years / 19 天写成，根在十九年** —
   the ideas trace back to the author's three papers of 2007–2009, through the
   `pattern` lineage of 2017, to a full month of offline-intelligence
-  engineering in August 2026. The manuscript itself — and both
-  reconstructions — was then produced in 14 days of hospitalization plus 5
-  days after discharge, by one human author working with AI agents under a
-  strict division of labor documented in the book itself. The 19 days are
-  the visible tip; the lineage is the mass underneath (the preface keeps the
-  full count).
+  engineering in August 2026. The continuity is concrete, not rhetorical:
+  the 2008 paper *Latest Explorations in Artificial Intelligence* already
+  specifies an eight-layer architecture with **fast matching and detailed
+  matching** (快速配对/详细配对) — the same two tiers that match utterances
+  in today's engines, visible in the demo traces of both implementations.
+  The manuscript itself — and both reconstructions — was produced in 14
+  days of hospitalization plus 5 days after discharge, by one human author
+  working with AI agents under a strict division of labor documented in the
+  book itself. The 19 days are the visible tip; the lineage is the mass
+  underneath (the preface keeps the full count).
   思想可追溯至作者 2007–2009 年的三篇论文，经 2017 年的 pattern 一脉，
-  到 2026 年 8 月整整一个月的离线智能工程。书稿本身与两套重建
-  产出自住院 14 天加出院 5 天，由一位作者与 AI 代理在书内记载的
-  严格分工下完成。19 天是露出水面的部分，血统是水下的体量
-  （完整年代账见序言）。
+  到 2026 年 8 月整整一个月的离线智能工程。连续性不是修辞，是具体的：
+  2008 年的《人工智能最新探索》已写明八层架构，其中有**快速配对与
+  详细配对**——今天引擎里匹配话语的还是这两层，在两个实现的演示
+  痕迹里都看得见。书稿本身与两套重建产出自住院 14 天加出院 5 天，
+  由一位作者与 AI 代理在书内记载的严格分工下完成。19 天是露出水面
+  的部分，血统是水下的体量（完整年代账见序言）。
 
 ## License / 许可证
 

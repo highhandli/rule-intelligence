@@ -275,5 +275,51 @@ class R21ColdRepairRegressionTests(unittest.TestCase):
         self.assertEqual((response.payload["result"], response.payload["unit"]), (8, "degree"))
 
 
+class R21CountRestatementTests(unittest.TestCase):
+    """Regression tests for the superseded-value revisit defect.
+
+    Downstream field evidence (rule-intelligence-vision-box, video counting
+    stream): when a count returned to a value seen in an earlier, already
+    superseded declaration, the restatement dedupe matched the inactive
+    historical fact and skipped creating a new one — the active fact stayed
+    at the intervening value and recall answers lagged one update behind.
+    """
+
+    @staticmethod
+    def _count_answer(system):
+        return system.ask("人物的数量是多少？").text
+
+    def test_restatement_of_current_value_is_identity_not_new_fact(self):
+        system = RuleIntelligenceSystem()
+        system.ask("画面中人物的数量=14个。")
+        first = self._count_answer(system)
+        self.assertIn("14", first)
+        self.assertIn("第1轮", first)
+        system.ask("画面中人物的数量=14个。")
+        restated = self._count_answer(system)
+        self.assertIn("14", restated)
+        self.assertIn("第1轮", restated)
+
+    def test_revisit_of_superseded_value_creates_new_active_fact(self):
+        system = RuleIntelligenceSystem()
+        system.ask("画面中人物的数量=14个。")
+        self._count_answer(system)
+        system.ask("画面中人物的数量=13个。")
+        changed = self._count_answer(system)
+        self.assertIn("13", changed)
+        system.ask("画面中人物的数量=14个。")
+        revisited = self._count_answer(system)
+        self.assertIn("14", revisited)
+        self.assertNotIn("第1轮", revisited)
+
+    def test_novel_value_update_still_supersedes(self):
+        system = RuleIntelligenceSystem()
+        system.ask("画面中人物的数量=14个。")
+        self._count_answer(system)
+        system.ask("画面中人物的数量=20个。")
+        updated = self._count_answer(system)
+        self.assertIn("20", updated)
+
+
 if __name__ == "__main__":
     unittest.main()

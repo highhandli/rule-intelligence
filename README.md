@@ -22,7 +22,7 @@ Python 3.10+, zero dependencies. 无任何第三方依赖。
 ```bash
 cd implementations/devin_r7
 PYTHONPATH=src python examples/demo.py     # writes evidence/demo_results.json
-python -m unittest discover -s tests      # 324 tests
+python -m unittest discover -s tests      # 403 tests
 ```
 
 Real transcript (implementation II, unedited / 实录未剪辑):
@@ -48,7 +48,7 @@ session 2: 小黄湿度多少                 → [need_input] the name is alrea
 
 The other implementation is equally self-contained:
 `cd implementations/copilot_r7 && python examples/basic_usage.py`
-(195 tests). 另一个实现同样自包含。
+(252 tests). 另一个实现同样自包含。
 
 ---
 

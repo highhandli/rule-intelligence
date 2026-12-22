@@ -43,14 +43,224 @@ three laws of admission:
 
 Section 17.3's "unresolved questions (this chapter's open space)" was the
 embryo of this genre; it simply never became an institution. This chapter
-makes it one, and immediately exercises it once: three conjectures —
+makes it one, and immediately exercises it: three pairs of conjectures —
 self-bootstrapping, self-proving, self-healing — are admitted. They were
 not invented out of thin air: they are the experiment targets written into
 the rule-agent project's design document on the day of its founding. The
 conjecture enters the register first, the proof follows; reverse the order
 and philosophy can only transcribe behind engineering's back.
 
-## 19.2 Conjecture one: self-bootstrapping — closing the input end [conjecture]
+## 19.2 The two loops: the inner loop makes blood, the outer loop transfuses it
+
+Self-bootstrapping, self-proving and self-healing form one verb-triple,
+but it has two driving directions. Confuse them and you design a lopsided
+system — in fact this chapter's first draft was lopsided: it wrote only
+the outer loop and missed the inner one.
+
+**The inner loop is the innovation loop — a person thinking up new
+ideas.** Bootstrapping: draw data elements from memory, add randomness,
+generate new combinations — this is the generator of ideas. Proving:
+judge locally whether the idea is correct. Healing: if it is not, decide
+what to do — revise, mutate again, or expose a gap in knowledge. What
+passes verification lands as **innovation** — not a solved problem but a
+new rule that did not previously exist in the world.
+
+**The outer loop is the problem-solving loop — a person working on
+problems set by others.** Bootstrapping: acquire real problems from
+outside. Proving: analyze and solve them with local rules. Healing: for
+what cannot be solved, find answers outside and crystallize them into the
+base. The product is solved problems plus rule increment.
+
+The two loops share the same adjudicating organs — the gate of self-proof
+does not care whether input comes from memory or from the network;
+consistency, predictive power and replay validation apply unchanged. What
+varies is the input source; what does not vary is the gate. And the two
+loops feed each other, with two points of engagement:
+
+- **When the inner loop stalls, the outer loop is its healing subsystem.**
+  An idea fails verification and the failure is attributed to a knowledge
+  gap; the gap itself becomes an acquisition demand — go out and find it.
+  The boundary of the inner loop's imagination is extended by the outer
+  loop's legs.
+- **Rules crystallized by the outer loop feed back into memory and become
+  raw material for the inner loop's next round of mutation.** What is
+  learned outside enters memory and participates in the next random
+  recombination — transfused blood becomes the inner loop's
+  blood-making stock.
+
+The topology therefore fits in one sentence: **the outer loop transfuses
+blood; the inner loop makes it.** A system with only the outer loop is a
+perpetual student — always solving, never inventing. A system with only
+the inner loop is a dangerous dreamer — its ideas have no living source,
+and it can only recombine whatever memory happens to hold. The complete
+form of the three selves is the engagement of the two loops, and this
+chapter's six conjectures are arranged by loop.
+
+## 19.3 The legitimacy of randomness: the adjuvant of a deterministic system
+
+The moment the inner loop's bootstrapping is written down, a philosophical
+nail must be hammered flat on the spot: **this book's entire system is
+deterministic, auditable and evidence-anchored — how can randomness
+legitimately exist in such a system?** It looks like poison:
+irreproducible, unauditable, inherently hostile to lineage. Until this
+nail is flattened, the inner loop is an unlicensed building.
+
+The first answer: **randomness only proposes; it never adjudicates.** The
+random-number generator has exactly one job in the whole architecture —
+shuffling. It decides which combination to try first; it never decides
+which combination is right. Every output still passes the deterministic
+verification gate, inside which there is not a single random bit. The
+third supplement to chapter 10 legislated long ago that proposal-layer
+search is the legitimate position of the LLM shape — random mutation of
+memory elements into candidates is exactly that position, now with its
+first concrete job. The associative layer proposes, the rule layer
+disposes; invention and verification each keep to their office.
+
+The second answer cuts deeper: **randomness with a recorded seed is
+auditable.** A pseudo-random generator given its seed is fully
+deterministic — record the seed in the lineage and the entire generation
+process can be replayed bit for bit. Randomness therefore does not even
+break auditability: **the seed is the lineage**. When the auditor asks
+"how did this idea come about," the answer is "memory elements A, B, C,
+seed 42 — replay and see." Compared with the human answer to "how did you
+think of that" — "I don't really know" — the machine's association is one
+grade more honest than the human's.
+
+The third answer addresses "why it must be randomness": **randomness is
+necessary, not decorative.** The combinatorial space of memory elements
+explodes exponentially with the size of the base; exhaustive enumeration
+is impossible, and any fixed search order carries systematic bias — it
+always explores the same corner first, and how far it explores is decided
+by the order rather than by the evidence. Randomness is the cheapest
+unbiased explorer. This is an old key: mutation is random, selection is
+not — nature itself divides the labor exactly this way and has not changed
+the prescription in 3.8 billion years.
+
+The last layer must speak against itself, or this section becomes
+advocacy: **randomness is not responsible for being clever, only for
+being unbiased.** Creativity does not live in the random numbers; it lives
+in the memory structure being recombined. A system with an impoverished
+memory, given the finest generator in the world, can only recombine
+poverty. The adjuvant is not the medicine.
+
+## 19.4 Conjecture one: inner-loop bootstrapping — combinatorial generation from memory and randomness [conjecture]
+
+**Statement.** The system can draw elements from its own memory base and
+generate new propositions or rule candidates through random combination;
+among its output there exist rules that are neither synonymous restatements
+of existing entries nor failures of the verification gate, and that are
+actually invoked afterwards — **that is, the inner loop produces genuine
+innovation rather than noise or recitation**.
+
+**Precision notes.** Innovation has two operational definitions, both
+required: novelty — the output must not be a synonymous duplicate of an
+existing entry (the seasons already possess synonym-detection machinery,
+ready for requisition); utility — once crystallized into the base, the
+rule must actually be invoked in subsequent sessions; what crystallizes
+and then lies dead is not innovation but occupied ground. The noise
+baseline is likewise registered: the pass rate of pure random-string
+combinations through the gate should be zero, and if the inner loop's pass
+rate is indistinguishable from that baseline, the generator is worthless —
+**the conjecture does not demand a high hit rate; it demands a
+significantly non-zero one**, homologous to the true parameters of
+biological evolution.
+
+**Falsification conditions.** After extended operation: the output is all
+meaningless recombination (pass rate indistinguishable from the noise
+baseline); or the output is all synonymous recitation (novelty detection
+matches existing entries everywhere); or nothing that passes the gate is
+ever invoked (death of the utility criterion) — any one of the three
+falsifies the conjecture.
+
+**Why there is reason to believe.** The entire first half of combinatorial
+innovation was verified in chapter 15 — cross-domain combination does
+produce valid new rules; what was missing is the automatic generator. And
+the poverty problem of the memory base already has the outline of a
+solution: continuous transfusion by the outer loop. The generator itself
+is the cheapest part; what is expensive is the quality of memory — which
+is exactly what this conjecture stakes itself on.
+
+**Verification path.** rule-agent late P3 or P4: the inner-loop generator
+goes live; pass rate, novelty rate and invocation rate are booked on a
+rolling basis.
+
+## 19.5 Conjecture two: inner-loop proving — the local adjudication of ideas [conjecture]
+
+**Statement.** The verification layer can, without any external truth,
+perform a trustworthy preliminary screening of inner-loop output —
+filtering out nonsense (candidates contradicting existing knowledge,
+failing replay, or carrying no predictive content) — with a false-kill
+rate low enough not to blind the inner loop.
+
+**Precision notes.** This conjecture must be written **weaker** than its
+outer-loop counterpart — that is the heart of honesty. Outer-loop problems
+have external answers as final adjudication; inner-loop novel ideas have
+**no final adjudication at all** — a new rule the world has never asked
+about may pass consistency and replay and still be wrong. The legitimate
+boundary of inner-loop proof is therefore triage, not final judgment: all
+it may lawfully claim is "this idea is consistent, replayable, predictive
+in content, and worth keeping pending"; final judgment belongs to real
+input arriving later — the idea registers its predictions, and when the
+world arrives the exam is graded against them. **Inner-loop proof is not
+the judge but the committal hearing** — the statement written into the
+conjecture must be committal-grade; write it judge-grade and it
+over-claims, and dies.
+
+**Falsification conditions.** The false-kill rate of screening (the
+proportion of filtered candidates that were actually valid) is
+significantly non-zero — the hearing is killing the innocent; or the
+leakage rate (the proportion of screened-in candidates later contradicted
+by fact) cannot be suppressed — the hearing is a decoration. Loss of
+control of either rate falsifies the conjecture.
+
+**Why there is reason to believe.** Season evidence includes measured
+precision of the crystallization gate filtering in-season hypotheses; the
+prediction-registration mechanism exists in prototype in the
+auto-falsification pipeline. What has never been verified is the filtering
+of **innovation-grade** candidates — season hypotheses are mostly
+inductive products (data-backed), while inner-loop candidates are
+associative products (structure-backed, not data-backed), and the
+filtering difficulty of the two is not in the same grade.
+
+**Verification path.** Same pipeline as conjecture one; false-kill rate
+and leakage rate booked on a rolling basis.
+
+## 19.6 Conjecture three: inner-loop healing — the triage of failure [conjecture]
+
+**Statement.** When an inner-loop idea fails verification, the system can
+automatically attribute and triage the failure: a meaningless combination —
+discarded; an erroneous memory element — triggering repair of that
+element; a knowledge gap — generating an acquisition demand handed to the
+outer loop. **The triage itself is automatic, not a human manually sorting
+verdicts.**
+
+**Precision notes.** This is the smallest of the six conjectures and
+perhaps the most critical: it governs the **informatization of failure**.
+Failure is not garbage but diagnostic material — in chapter 17's organ
+language, seeing, speaking and repairing are three distinct parts, and
+inner-loop healing requires the same three parts to operate on
+"self-imagined failures," with triage conclusions directly determining the
+next action: discard into the shadow library for the record; repair,
+triggering memory audit; gap, handed to the outer loop — three exits,
+three organs, fully automatic docking.
+
+**Falsification conditions.** Both extremes of triage failure count as
+falsification: discard everything (the system learns nothing from failure —
+no healing at all); or hand everything to the outer loop (the system
+treats every failure as a knowledge gap, flooding the outer loop with
+garbage demands — the triage unit becomes a blame-shifter).
+
+**Why there is reason to believe.** r35's pending/clarification/negation
+mechanisms are the conversational embryo of triage — the engine already
+classifies "which kind of uncertainty"; chapter 17's error organogenesis
+has operated under human orchestration. What is unproven is the triage of
+**endogenous failure**: a mistake imagined and a mistake overheard may
+belong to different departments of pathology.
+
+**Verification path.** Same pipeline as conjecture one; the triage
+distribution and exit correctness booked on a rolling basis.
+
+## 19.7 Conjecture four: outer-loop bootstrapping — the acquisition of wild problems [conjecture]
 
 **Statement.** A rule-intelligence system can, without any human-authored
 input sequences, maintain and extend its knowledge base purely by actively
@@ -91,9 +301,9 @@ essence, generalizing that breach from sensors to problem sources.
 
 **Verification path.** rule-agent phase P2: the harvester goes live,
 trust is graded and booked, and knowledge-quality probes roll with each
-cycle. See the project design document.
+cycle.
 
-## 19.3 Conjecture two: self-proving — grading without an adjudicator [conjecture]
+## 19.8 Conjecture five: outer-loop proving — grading without an adjudicator [conjecture]
 
 **Statement.** A rule-intelligence system's assessment of its own
 competence boundary can remain calibrated in the absence of the
@@ -111,7 +321,11 @@ yet arrived, and the arriving input is the judge), and **multi-source
 corroboration** (convergence of independent sources). Of these, only
 predictive power needs no external anchor at all — it is the backbone of
 self-proof; consistency is necessary but far from sufficient, because a
-self-consistent delusion is also self-consistent.
+self-consistent delusion is also self-consistent. Note the difference in
+grade between this conjecture and conjecture two: outer-loop proof
+examines **problem-solving** (an external final judgment can be
+borrowed), while inner-loop proof examines **innovation** (no final
+judgment, only committal) — one organ, two grades of difficulty.
 
 **Falsification conditions.** Calibration error has an operational
 definition: the proportion of problems declared "cannot" that are actually
@@ -134,7 +348,7 @@ the stake is the entire season evidence base.
 distribution accumulates automatically, with the over-claim and
 under-claim rates booked on a rolling basis.
 
-## 19.4 Conjecture three: self-healing — the crystallization of foreign aid [conjecture]
+## 19.9 Conjecture six: outer-loop healing — the crystallization of foreign aid [conjecture]
 
 **Statement.** The system can take externally retrieved solutions,
 hypothesize them, validate them by replaying local historical failures,
@@ -158,8 +372,8 @@ The procedural justice of admitting foreign aid is already on the books:
 solutions enter strictly as hypotheses and may crystallize into active
 rules only after passing replay validation against historical failures —
 by season epistemology, network input is adversarial by nature, and no
-frequency or prestige of source earns exemption. This procedure is not
-red tape; it is the only gate preventing "self-healing" from becoming
+frequency or prestige of source earns exemption. This procedure is not red
+tape; it is the only gate preventing "self-healing" from becoming
 "self-poisoning": a single unverified foreign crystallization invites the
 adversarial nature of the network directly into the rule base.
 
@@ -172,7 +386,7 @@ and the entire foreign-aid pipeline must be redesigned.
 **Why there is reason to believe.** The crystallization gate, graduated
 falsification, and the premise-conflict machinery have all been verified
 within seasons; chapter 17's error-learning organs — the separation of
-seeing, speaking, and repairing into distinct parts — have operated under
+seeing, speaking and repairing into distinct parts — have operated under
 human orchestration. What is unproven is the organs' autonomous rhythm
 when **no one orchestrates**: when to concede inability, when to retrieve,
 whether what retrieval brings back can be trusted — the rhythm itself has
@@ -182,25 +396,36 @@ no season evidence.
 crystallization pipeline goes live, and the scissors metric is booked on
 a rolling basis.
 
-## 19.5 The echo chamber: the common antagonist of all three conjectures
+## 19.10 The echo chamber: the common antagonist of all six conjectures
 
-The three conjectures share a single mode of death, which must be
-registered by name as part of the conjecture chapter — the
-**self-consistent echo chamber**: training itself, proving itself,
-grading its own exam, three loops closed with zero external anchor,
-degenerating at last into exquisite soliloquy. Internal consistency
-perfect; contact surface with the world, zero. This is no imaginary enemy:
-it is the default death of every self-learning system — no malice is
-required, only that the loop close well enough.
+The six conjectures share a single mode of death, which must be registered
+by name as part of the conjecture chapter — the **self-consistent echo
+chamber**: training itself, proving itself, grading its own exam, three
+loops closed with zero external anchor, degenerating at last into
+exquisite soliloquy. Internal consistency perfect; contact surface with
+the world, zero. This is no imaginary enemy: it is the default death of
+every self-learning system — no malice is required, only that the loop
+close well enough.
 
-The defense is structural, not conscientious, and each conjecture carries
-its own breakwater: self-bootstrapping's input must come from real
-problems of others outside the system (the input distribution is not
-shaped by the system's own policy); self-proving's truth must fire at
-inputs **that have not yet arrived**, never at memory; self-healing's
-foreign aid must pass the crystallization gate, and "no longer needing
-foreign aid" is itself an external anchor — a system that only talks to
-itself cannot bring its aid rate down.
+Under the two-loop topology the conviction can be made more precise:
+**the inner loop is the more fragile of the two.** The outer loop is at
+least forced into contact with the world — problems come from others and
+answers have external final judgment. The inner loop's input comes from
+its own memory, its verification from its own gate, its final judgment
+deferred to input yet to arrive — if memory itself has already decoupled
+from reality, the inner loop is spinning associations on spinning memory:
+the echo chamber in its purest form. The defense is therefore structural,
+in three layers:
+
+- The inner loop's memory stock must be continuously transfused by the
+  outer loop — **the engagement of the two loops is itself the
+  breakwater**; a system with only an inner loop is congenitally
+  immunodeficient;
+- the truth of self-proof must fire at inputs **that have not yet
+  arrived**, never at memory;
+- foreign aid and novelty alike must pass the same crystallization gate —
+  the gate ignores pedigree, and no frequency or prestige of source earns
+  exemption.
 
 Registered honestly: no season evidence exists that can rule out the echo
 chamber risk — the seasons all ran with the adjudicator present, which is
@@ -208,9 +433,9 @@ to say the system has always been transfused and its hematopoietic
 function has never been tested. This is the conjecture chapter's largest
 open space, and the primary reason rule-agent exists.
 
-## 19.6 A conjecture is a debt
+## 19.11 A conjecture is a debt
 
-The chapter's three conjectures each carry a verification path — not as
+The chapter's six conjectures each carry a verification path — not as
 decoration but as a debt contract. rule-agent is the first repayment
 attempt. Repayment has exactly three outcomes: the conjecture is
 confirmed, its label changes from [conjecture] to [field-proven], and the
@@ -227,10 +452,13 @@ With this chapter the book has an organ it never had before: it begins to
 register what it does not know, what it guesses, and how it intends to
 find out. Chapter 18 said convergence is the true meaning of biomimetics —
 this chapter is an older convergence: philosophy reproduces by conjecture;
-mathematics has lived that way for centuries. A book is not finished
-first and conjectured later; it is finished because it dares to conjecture.
+mathematics has lived that way for centuries. A book is not finished first
+and conjectured later; it is finished because it dares to conjecture.
 
-(This chapter legislates the conjecture genre and admits the first three
-conjectures, 2026-12-22. The rule-agent project was founded the same day,
-its experiment targets corresponding one-to-one with the conjectures of
-this chapter.)
+(This chapter legislates the conjecture genre and admits the first six
+conjectures, 2026-12-22. The first version admitted three outer-loop
+conjectures and showed its lopsidedness the same day — the inner loop was
+the original conception of the three selves, and the chapter was
+restructured into six after the two-loop topology was legislated. The
+rule-agent project was founded the same day, its experiment targets
+corresponding one-to-one with the conjectures of this chapter.)
